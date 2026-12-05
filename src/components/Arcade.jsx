@@ -1,0 +1,26 @@
+import StormProtocol from './games/StormProtocol.jsx';
+import DebugRush from './games/DebugRush.jsx';
+import CodeBreaker from './games/CodeBreaker.jsx';
+import LightningReflex from './games/LightningReflex.jsx';
+import ShardSnake from './games/ShardSnake.jsx';
+
+export default function Arcade() {
+  return (
+  
+    <section className="card game-card" aria-label="Arcade — five offline games">
+      <h2>Arcade <em>5 games · Offline · Waves 1–100</em></h2>
+      <div className="game-tabs" role="tablist" aria-label="Choose a game">
+        <button type="button" className="active" data-game-tab="storm" role="tab"><span className="gt-name">STORM PROTOCOL</span><span className="gt-best" id="gtBest-storm">BEST WAVE 0</span></button>
+        <button type="button" data-game-tab="debug" role="tab"><span className="gt-name">DEBUG RUSH</span><span className="gt-best" id="gtBest-debug">BEST WAVE 0</span></button>
+        <button type="button" data-game-tab="breaker" role="tab"><span className="gt-name">CODE BREAKER</span><span className="gt-best" id="gtBest-breaker">BEST WAVE 0</span></button>
+        <button type="button" data-game-tab="reflex" role="tab"><span className="gt-name">LIGHTNING REFLEX</span><span className="gt-best" id="gtBest-reflex">BEST WAVE 0</span></button>
+        <button type="button" data-game-tab="snake" role="tab"><span className="gt-name">SHARD SNAKE</span><span className="gt-best" id="gtBest-snake">BEST WAVE 0</span></button>
+      </div>
+      <StormProtocol />
+      <DebugRush />
+      <CodeBreaker />
+      <LightningReflex />
+      <ShardSnake />
+  </section>
+  );
+}

@@ -1,0 +1,184 @@
+/* ---------- GATE — fully opaque, nothing behind it is visible or reachable ---------- */
+#gate{position:fixed;inset:0;z-index:100;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;background:#060607}
+#gate.hidden{display:none}
+.gate-tag{font-family:"JetBrains Mono",monospace;font-size:11px;letter-spacing:.22em;color:var(--yellow);border:1px solid var(--yellow-dim);padding:7px 12px;border-radius:999px;margin-bottom:22px;background:rgba(10,10,11,.72)}
+.gate-title{font-family:"Chakra Petch",sans-serif;font-size:clamp(44px,11vw,92px);line-height:.95;margin:0;font-weight:700;letter-spacing:-.02em}
+.gate-title span{color:var(--yellow)}
+.gate-sub{color:#d7d7cf;max-width:500px;font-size:16px;line-height:1.65;margin:18px 0 8px}
+.gate-sub strong{color:#fff}
+#pressStart{margin-top:26px;background:var(--yellow);color:#111;border:none;font-family:"Chakra Petch",sans-serif;font-weight:700;font-size:18px;letter-spacing:.08em;padding:16px 38px;border-radius:10px;min-height:56px;box-shadow:0 0 0 4px rgba(42,37,3,.85),0 14px 34px rgba(0,0,0,.55)}
+#pressStart:active{transform:scale(.98)}
+.gate-hint{font-family:"JetBrains Mono",monospace;font-size:12px;color:#b9b9b0;margin-top:18px;line-height:1.7}
+.gate-blink{animation:blink 1.2s steps(2) infinite;color:var(--yellow)}
+@keyframes blink{50%{opacity:.15}}
+.gate-avatars{display:flex;gap:10px;margin-top:30px}
+.gate-avatars i{width:10px;height:10px;border-radius:50%;background:var(--panel3);border:1px solid var(--line);display:block}
+.gate-avatars i.on{background:var(--green);border-color:var(--green)}
+
+/* ---------- TOPBAR ---------- */
+.topbar{position:relative;z-index:5;display:grid;grid-template-columns:1fr auto auto;grid-template-areas:"brand bg hack";gap:10px 14px;align-items:center;padding:12px 16px;border-bottom:1px solid var(--line);background:rgba(11,11,13,.92);position:sticky;top:0;backdrop-filter:blur(8px)}
+.topbar-brand{grid-area:brand;display:flex;gap:10px;align-items:center;flex-wrap:wrap;min-width:0}
+.topbar .controls{grid-area:bg}
+@media(max-width:640px){
+  .topbar{grid-template-columns:1fr auto;grid-template-areas:"brand hack" "bg bg";gap:8px 10px;padding:10px 12px}
+  .topbar .controls{width:100%}
+  .topbar .controls .seg{flex:1}.topbar .controls .seg button{flex:1}
+  .server-pill{display:none}
+}
+/* HACKSIDE top button — terminal style, red skull with an alert badge above it */
+.hack-top-btn{grid-area:hack;display:flex;align-items:center;gap:10px;background:#0a0000;color:#fff;border:1px solid #ff2a1a;border-radius:0;padding:8px 14px 8px 10px;min-height:54px;box-shadow:0 0 0 1px #000,0 0 18px rgba(255,20,8,.22);font-family:"JetBrains Mono",monospace;text-align:left;flex:none}
+.hack-top-btn:active{transform:scale(.97)}
+.hack-top-btn:focus-visible{outline:2px solid #ff2a1a;outline-offset:2px}
+.hack-ico{position:relative;width:34px;height:34px;flex:none;color:#ff2a1a;margin-top:5px}
+.hack-ico>svg{width:34px;height:34px;display:block;filter:drop-shadow(0 0 6px rgba(255,30,15,.55))}
+.hack-alert{position:absolute;top:-9px;right:-10px;width:19px;height:17px;pointer-events:none}
+.hack-alert svg{width:19px;height:17px;display:block;filter:drop-shadow(0 1px 2px rgba(0,0,0,.8))}
+.hack-txt{font-weight:700;font-size:15px;letter-spacing:.1em;line-height:1.1;color:#fff;white-space:nowrap}
+.hack-txt small{display:block;font-size:8.5px;letter-spacing:.22em;color:#ff8a7a;font-weight:700;margin-top:2px}
+.hack-txt i{font-style:normal;color:#ff2a1a;animation:blink 1.2s steps(2) infinite}
+@media(max-width:380px){.hack-txt{font-size:13px}.hack-top-btn{padding:8px 10px 8px 8px;gap:8px}}
+.brand{font-family:"Chakra Petch",sans-serif;font-weight:700;font-size:19px;letter-spacing:.02em}
+.brand b{color:var(--yellow)}
+.server-pill{font-family:"JetBrains Mono",monospace;font-size:11px;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:8px 11px;display:inline-flex;gap:7px;align-items:center;min-height:36px}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--green);flex:none}
+.controls{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.seg{display:flex;background:var(--panel2);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.seg button{background:transparent;border:none;color:var(--muted);font-family:"JetBrains Mono",monospace;font-size:12px;font-weight:700;padding:10px 14px;min-height:44px}
+.seg button.active{background:var(--yellow);color:#111}
+.seg-label{font-family:"JetBrains Mono",monospace;font-size:10px;letter-spacing:.18em;color:var(--muted2)}
+
+/* ---------- LAYOUT ---------- */
+.lobby{position:relative;z-index:2;max-width:1180px;margin:0 auto;padding:18px 14px 10px;display:grid;grid-template-columns:1fr;gap:14px}
+.card{background:rgba(19,19,21,.94);border:1px solid var(--line);border-radius:var(--radius);padding:18px}
+.card h2{font-family:"JetBrains Mono",monospace;font-size:11px;letter-spacing:.2em;color:var(--muted);margin:0 0 14px;text-transform:uppercase;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.card h2 em{font-style:normal;color:var(--yellow);letter-spacing:.05em;text-align:right}
+
+/* Character */
+.char-card{text-align:center;padding-top:20px}
+.avatar-wrap{position:relative;width:182px;height:182px;margin:10px auto 0}
+.avatar-wrap::before{content:"";position:absolute;inset:-34px;border-radius:50%;background:radial-gradient(circle,rgba(255,214,10,.20) 0%,rgba(255,190,40,.10) 38%,rgba(120,90,0,.05) 58%,transparent 72%);filter:blur(6px);animation:auraPulse 4.2s ease-in-out infinite;pointer-events:none;z-index:0}
+.avatar-wrap::after{content:"";position:absolute;inset:-13px;border-radius:50%;background:conic-gradient(from 0deg,transparent 0deg,rgba(255,214,10,.0) 40deg,rgba(255,230,120,.55) 78deg,transparent 120deg,transparent 180deg,rgba(255,255,255,.28) 225deg,transparent 265deg,transparent 360deg);-webkit-mask:radial-gradient(farthest-side,transparent calc(100% - 7px),#000 calc(100% - 6px));mask:radial-gradient(farthest-side,transparent calc(100% - 7px),#000 calc(100% - 6px));animation:auraSpin 14s linear infinite;pointer-events:none;z-index:1;opacity:.9}
+@keyframes auraPulse{0%,100%{transform:scale(1);opacity:.85}50%{transform:scale(1.07);opacity:1}}
+@keyframes auraSpin{to{transform:rotate(360deg)}}
+body.shadow-mode .avatar-wrap::before{background:radial-gradient(circle,rgba(255,30,15,.28) 0%,rgba(160,10,5,.14) 42%,rgba(80,0,0,.06) 60%,transparent 74%)}
+body.shadow-mode .avatar-wrap::after{animation-duration:5s;opacity:1}
+.avatar-btn{background:none;border:4px solid var(--yellow);padding:0;border-radius:50%;position:relative;line-height:0;width:100%;height:100%;overflow:hidden;display:block;min-height:0;box-shadow:0 14px 34px rgba(0,0,0,.65),0 0 26px rgba(255,214,10,.14),inset 0 0 0 2px rgba(0,0,0,.55)}
+.avatar-btn img{width:100%;height:100%;object-fit:cover;object-position:center 22%;display:block}
+.avatar-btn:active{transform:scale(.99)}
+.tap-hint{font-family:"JetBrains Mono",monospace;font-size:11px;color:var(--muted2);margin-top:10px}
+/* (The old lightning.gif ring was removed — Mad found the spinning gif
+   bolt/arc looked wrong. It is replaced by the canvas electric frame
+   below: sharp arcs on the frame itself, nothing over the face.) */
+.avatar-btn{position:relative;z-index:2}
+/* Electric frame — a canvas sits 18px proud of the portrait on every side
+   and draws sharp, thin lightning arcs that jump between the frame's corners
+   and edges, tiny sparks travelling the border, and one bright energy charge
+   looping the yellow frame. Everything lives OUTSIDE the photo (the canvas
+   centre is left completely clear), lines are crisp 1–3px strokes with no
+   blur halo, and the loop pauses off-screen / when the tab is hidden.
+   SHADOW PROTOCOL speeds the charge up and spawns arcs far more often. */
+#avatarFx{position:absolute;top:-52px;left:-52px;width:calc(100% + 104px);height:calc(100% + 104px);pointer-events:none;z-index:0}
+body.shadow-mode .avatar-btn{border-color:#fff;box-shadow:0 12px 30px rgba(0,0,0,.55)}
+body.shadow-mode .avatar-btn img{filter:brightness(.82) contrast(1.25) saturate(.8)}
+body.shadow-mode .char-class{color:#fff}
+body.shadow-mode #stormVideo{filter:brightness(.95) saturate(1.05) contrast(1.15)}
+/* SHADOW PROTOCOL warning — fixed centre-screen overlay, above everything.
+   It appears big at the start of shadow mode, holds a few seconds, then
+   fades out on its own while shadow mode continues. pointer-events:none
+   throughout, so it never traps a tap or blocks the page. */
+#shadowOverlay{position:fixed;inset:0;z-index:300;display:flex;align-items:center;justify-content:center;padding:18px;background:rgba(0,0,0,.86);opacity:1;transition:opacity .45s ease;pointer-events:none}
+#shadowOverlay::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(0deg,rgba(255,255,255,.028) 0 1px,transparent 1px 3px);pointer-events:none}
+#shadowOverlay[hidden]{display:none}
+#shadowOverlay.fading{opacity:0}
+.shadow-panel{position:relative;width:min(94vw,560px);background:#050505;border:1px solid #ff2a1a;border-radius:0;padding:0;text-align:left;box-shadow:0 0 0 1px #000,0 30px 80px rgba(0,0,0,.9),0 0 44px rgba(255,20,8,.16);overflow:hidden}
+.shadow-panel::after{content:"";position:absolute;inset:0;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)' opacity='0.55'/%3E%3C/svg%3E");opacity:.06;pointer-events:none}
+.shadow-head{display:flex;justify-content:space-between;gap:10px;border-bottom:1px solid #ff2a1a;padding:9px 14px;font-family:"JetBrains Mono",monospace;font-size:10px;font-weight:700;letter-spacing:.18em;color:#ff6a5c;background:rgba(60,2,0,.35)}
+.shadow-body{padding:20px 18px 16px}
+.shadow-panel strong{display:block;font-family:"JetBrains Mono",monospace;font-size:10.5px;font-weight:700;letter-spacing:.26em;color:#ff8a7a;margin-bottom:10px}
+.shadow-panel strong::before{content:"// "}
+.shadow-rule{height:1px;background:#ff2a1a;opacity:.65;margin:0 0 14px}
+.shadow-panel .shadow-big{font-family:"JetBrains Mono",monospace;font-weight:700;font-size:clamp(19px,5.4vw,27px);line-height:1.35;color:#f2f2ee;margin:0;animation:shadowGlitch 2.6s steps(1) infinite}
+@keyframes shadowGlitch{0%,91%{transform:translate(0);text-shadow:none}92%{transform:translate(-2px,0);text-shadow:2px 0 rgba(255,30,15,.8),-2px 0 rgba(120,200,255,.5)}94%{transform:translate(2px,0)}96%,100%{transform:translate(0);text-shadow:none}}
+.shadow-panel .shadow-sub{font-family:"JetBrains Mono",monospace;font-size:11.5px;line-height:1.65;color:#b9a49e;margin:14px 0 0}
+.shadow-foot{display:flex;flex-wrap:wrap;gap:6px 16px;border-top:1px solid rgba(255,42,26,.5);padding:9px 14px;font-family:"JetBrains Mono",monospace;font-size:9.5px;letter-spacing:.14em;color:#8a6f6a}
+@media(max-width:420px){ .shadow-body{padding:16px 14px 13px} }
+/* Storm Protocol shard legend */
+.shard-legend{display:flex;flex-wrap:wrap;gap:6px 14px;margin:10px 0 0;font-family:"JetBrains Mono",monospace;font-size:11px;color:var(--muted);line-height:1.6}
+.shard-legend b{font-weight:700}
+.sl-blue{color:var(--cyan)} .sl-gold{color:var(--yellow)} .sl-green{color:var(--green)} .sl-orange{color:var(--orange)}
+.char-name{font-family:"Chakra Petch",sans-serif;font-size:42px;margin:12px 0 2px;line-height:1;font-weight:700}
+.char-class{font-family:"JetBrains Mono",monospace;color:var(--yellow);font-size:13px;letter-spacing:.14em;font-weight:700}
+.char-meta{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:14px 0}
+.chip{font-family:"JetBrains Mono",monospace;font-size:11.5px;border:1px solid var(--line);background:var(--panel2);border-radius:999px;padding:8px 12px;color:var(--muted);display:inline-flex;align-items:center;gap:7px;min-height:36px}
+.chip strong{color:var(--ink)}
+.xp-track{height:10px;background:var(--panel3);border-radius:99px;overflow:hidden;border:1px solid var(--line);margin:6px auto 4px;max-width:340px}
+.xp-fill{height:100%;background:var(--yellow);width:0;transition:width .8s ease}
+.xp-label{font-family:"JetBrains Mono",monospace;font-size:11px;color:var(--muted2)}
+.save-note{font-size:12px;color:var(--muted2);line-height:1.55;margin:14px auto 0;max-width:300px}
+.btn-reset{background:transparent;color:var(--muted);border:1px solid var(--line);border-radius:10px;font-family:"JetBrains Mono",monospace;font-size:11px;font-weight:700;letter-spacing:.08em;padding:10px 14px;min-height:42px;margin-top:10px}
+.btn-reset:active{transform:scale(.98)}
+.btn-ghost{background:var(--panel2);color:var(--ink);border:1px solid var(--line);border-radius:10px;font-weight:600;font-size:14px;padding:12px 16px;min-height:48px;width:100%}
+.mood-row{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:6px}
+.mood-row button{background:var(--panel2);border:1px solid var(--line);color:var(--muted);border-radius:10px;font-family:"JetBrains Mono",monospace;font-size:11.5px;font-weight:700;padding:10px 4px;min-height:46px}
+.mood-row button.active{border-color:var(--yellow);color:var(--yellow);background:#221f06}
+#moodLine{font-size:13.5px;color:var(--muted);margin:10px 0 0;line-height:1.55;min-height:20px;text-align:left}
+.mood-head{font-family:"JetBrains Mono",monospace;font-size:11px;letter-spacing:.2em;color:var(--muted);margin:22px 0 10px;text-transform:uppercase;display:flex;justify-content:space-between}
+.mood-head em{font-style:normal;color:var(--yellow);letter-spacing:.05em}
+
+/* Stats */
+.stat{margin-bottom:14px}
+.stat:last-child{margin-bottom:2px}
+.stat-head{display:flex;justify-content:space-between;font-size:14px;font-weight:600;margin-bottom:6px}
+.stat-head span:last-child{font-family:"JetBrains Mono",monospace;color:var(--yellow);font-size:13px}
+.stat-track{height:12px;background:var(--panel3);border-radius:99px;overflow:hidden;border:1px solid var(--line)}
+.stat-fill{height:100%;background:var(--yellow);width:0;transition:width .9s ease}
+.stat-fill.low{background:var(--red)} .stat-fill.mid{background:var(--orange)}
+.stat-note{font-size:12.5px;color:var(--muted2);margin-top:4px;line-height:1.5}
+
+/* Inventory */
+.inv-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.slot{position:relative;background:var(--panel2);border:1.5px solid var(--line);border-radius:12px;padding:12px 6px 10px;text-align:center;text-decoration:none;display:flex;flex-direction:column;align-items:center;gap:6px;min-height:104px;justify-content:center}
+.slot svg{width:26px;height:26px}
+.slot .s-name{font-size:12.5px;font-weight:700;line-height:1.2}
+.slot .s-handle{font-family:"JetBrains Mono",monospace;font-size:10.5px;color:var(--muted);word-break:break-all;line-height:1.3}
+.rarity{font-family:"JetBrains Mono",monospace;font-size:9px;font-weight:700;letter-spacing:.12em;padding:3px 7px;border-radius:99px;border:1px solid}
+.r-legendary{color:var(--yellow);border-color:var(--yellow)} .slot.r-legendary{border-color:#6b5e00}
+.r-epic{color:#d8b4fe;border-color:#a855f7} .slot.r-epic{border-color:#5b21b6}
+.r-rare{color:var(--cyan);border-color:#0e7490} .slot.r-rare{border-color:#155e75}
+.r-mythic{color:#fda4af;border-color:#e11d48} .slot.r-mythic{border-color:#881337}
+.slot.locked{opacity:.55;border-style:dashed}
+.slot.locked svg{width:22px;height:22px;color:var(--muted2)}
+.slot:active{transform:scale(.98)}
+.inv-note{font-size:12.5px;color:var(--muted2);margin:12px 0 0;line-height:1.55}
+
+/* Quests */
+.quest-tabs{display:flex;gap:8px;margin-bottom:14px}
+.quest-tabs button{flex:1;background:var(--panel2);border:1px solid var(--line);color:var(--muted);border-radius:10px;font-family:"JetBrains Mono",monospace;font-size:12px;font-weight:700;padding:11px 6px;min-height:46px}
+.quest-tabs button.active{background:var(--yellow);color:#111;border-color:var(--yellow)}
+.quest-panel{display:none}
+.quest-panel.active{display:block}
+.quest{background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:15px;margin-bottom:10px}
+.quest:last-child{margin-bottom:0}
+.quest h3{margin:0 0 5px;font-size:16.5px;font-family:"Chakra Petch",sans-serif;line-height:1.35}
+.quest p{margin:0;color:var(--muted);font-size:14px;line-height:1.55}
+.quest-foot{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;margin-top:12px}
+.reward{font-family:"JetBrains Mono",monospace;font-size:11px;color:var(--yellow);border:1px solid #4a4305;background:#1d1a04;padding:6px 9px;border-radius:99px}
+.q-track{flex:1;min-width:110px;height:8px;background:var(--panel3);border-radius:99px;overflow:hidden;border:1px solid var(--line)}
+.q-fill{height:100%;background:var(--yellow)}
+
+/* Buff */
+.buff-big{font-family:"Chakra Petch",sans-serif;font-size:21px;line-height:1.3;margin:0 0 6px}
+.buff-big span{color:var(--yellow)}
+.buff-card p{color:var(--muted);font-size:14px;line-height:1.55;margin:0}
+
+/* Session log */
+.log-box{background:#0b0b0d;border:1px solid var(--line);border-radius:10px;padding:12px;height:264px;overflow-y:auto;font-family:"JetBrains Mono",monospace;font-size:12.5px;line-height:1.75}
+.log-box .tag{font-weight:700}
+.tag-SYSTEM{color:var(--yellow)} .tag-BUILD{color:var(--green)} .tag-DEBUG{color:var(--red)}
+.tag-UI{color:var(--cyan)} .tag-GIT{color:#d8b4fe} .tag-TEST{color:var(--orange)}
+.tag-MAD{color:#f4f4ef} .tag-GAME{color:#fda4af} .tag-NOTE{color:var(--muted)}
+.tag-CAT{color:#ffb020} .tag-CMD{color:#86efac} .tag-ARC{color:#93c5fd} .tag-RARE{color:#f0abfc}
+.log-box .time{color:var(--muted2)}
+.log-meta{font-family:"JetBrains Mono",monospace;font-size:11px;color:var(--muted2);margin-top:8px}
+.log-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.log-actions button{background:var(--panel2);border:1px solid var(--line);color:var(--ink);border-radius:10px;font-weight:600;font-size:13.5px;padding:11px 6px;min-height:46px}

@@ -1,0 +1,24 @@
+
+:root{
+  --bg:#0a0a0b; --panel:#131315; --panel2:#1a1a1d; --panel3:#222226;
+  --yellow:#ffd60a; --yellow-dim:#e6bf00; --ink:#f4f4ef; --muted:#a8a8a0; --muted2:#76766f;
+  --line:#2b2b30; --green:#3ddc84; --red:#ff5a5a; --cyan:#67e8f9; --orange:#ffb020;
+  --radius:14px;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--ink);font-family:"Archivo",system-ui,sans-serif;overflow-x:hidden}
+body.gate-locked{overflow:hidden;height:100dvh}
+a{color:inherit}
+button{font-family:inherit;cursor:pointer;min-height:44px}
+:focus-visible{outline:2px solid var(--yellow);outline-offset:2px}
+
+/* ---------- STORM BACKGROUND (preserved from the original site) ---------- */
+#stormWrap{position:fixed;inset:0;z-index:0;overflow:hidden;background:#060607}
+#stormVideo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:brightness(.72) saturate(.92) contrast(1.05);transition:filter .6s ease}
+body[data-weather="rain"] #stormVideo{filter:brightness(.6) saturate(.85)}
+body[data-weather="night"] #stormVideo{filter:brightness(.34) saturate(.7)}
+#stormShade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(5,5,6,.62) 0%,rgba(5,5,6,.48) 40%,rgba(5,5,6,.78) 100%)}
+body.no-video #stormWrap{background:radial-gradient(ellipse at 50% 28%,#23232b 0%,#101013 55%,#060607 100%)}
+#stormGrain{position:absolute;inset:0;opacity:.07;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E")}
+#fx{position:fixed;inset:0;width:100%;height:100%;z-index:1;pointer-events:none}
+#flash{position:fixed;inset:0;background:#fffbe6;opacity:0;pointer-events:none;z-index:60;transition:opacity .12s}

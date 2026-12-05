@@ -1,0 +1,62 @@
+@media(min-width:900px){
+  .lobby{grid-template-columns:340px 1fr 1fr;padding:22px 18px 10px;gap:16px}
+  .char-card{grid-row:span 2}
+  .inv-card{grid-column:2/4}
+  .stats-card{grid-column:2/4}
+  .game-card{grid-column:2/4}
+  .ach-card{grid-column:2/4}
+  .quest-card{grid-column:2/3}
+  .log-card{grid-column:3/4}
+  .buff-card{grid-column:2/4}
+  .char-name{font-size:46px}
+}
+@media(max-width:560px){
+  .game-tabs{grid-template-columns:repeat(3,1fr)}
+  .game-tabs button:nth-child(4){grid-column:1/2}
+}
+@media(max-width:420px){
+  .inv-grid{grid-template-columns:repeat(2,1fr)}
+  .slot{min-height:110px}
+  .mood-row{grid-template-columns:repeat(2,1fr)}
+  .controls{width:100%} .seg{flex:1} .seg button{flex:1;padding:10px 6px}
+  .hud-chip{min-width:64px;padding:7px 6px}
+  .avatar-wrap{width:162px;height:162px}
+  .arena-dom{height:300px}
+  .reflex-stage{height:260px}
+  .pad{height:92px;min-height:92px}
+}
+@media (prefers-reduced-motion: reduce){
+  *{animation:none!important;transition:none!important}
+}
+/* ---------- Phone games (small screens become proper phone games) ---------- */
+html{overscroll-behavior-y:none}
+.game-panel,.dark-panel{-webkit-tap-highlight-color:transparent}
+#gameCanvas,#snakeCanvas,.arena-dom,.reflex-stage,.pads,.dpad{touch-action:none;user-select:none;-webkit-user-select:none}
+.term-chips{display:none}
+@media(max-width:640px){
+  .lobby{padding-left:10px;padding-right:10px}
+  .card{padding:14px 12px}
+  .game-hud,.dark-hud{gap:6px}
+  .hud-chip{min-width:0;flex:1 1 21%;padding:6px 4px}
+  .hud-chip .hv{font-size:16px}
+  .arena-wrap{width:100%}
+  #gameCanvas,#snakeCanvas{width:100%;height:auto}
+  .arena-dom{height:min(62dvh,380px);min-height:300px}
+  .ent{width:64px;height:52px;font-size:11px}
+  .pads{max-width:none;width:100%}
+  .pad{height:104px;min-height:104px}
+  .reflex-stage{height:min(52dvh,340px);min-height:260px}
+  .game-controls{position:sticky;bottom:8px;z-index:5;background:rgba(10,10,11,.92);padding:6px;border:1px solid var(--line);border-radius:12px}
+  .game-controls button{min-height:56px;font-size:14px}
+  #dashBtn{min-height:64px;font-size:16px}
+  .dpad{grid-template-columns:repeat(3,76px);grid-template-rows:repeat(3,62px)}
+  .dpad button{min-height:62px;font-size:22px}
+  .dark-btn,.def-grid button{min-height:56px;width:100%}
+  .ds-actions{grid-template-columns:1fr}
+  .def-grid{grid-template-columns:1fr}
+  .term-box{height:min(46dvh,320px)}
+  .term-chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+  .term-chip{flex:1 1 30%;min-height:48px;background:#0d0505;color:#b9f5d2;border:1px solid #2a3a2a;font-family:"JetBrains Mono",monospace;font-weight:700;font-size:13px;padding:10px 6px}
+  .term-chip:active{background:#071a10}
+  .dark-input{font-size:16px}
+}

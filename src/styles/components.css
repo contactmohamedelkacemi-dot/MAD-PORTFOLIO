@@ -1,0 +1,81 @@
+/* ---------- FAKE HACKED SCREEN (every 3rd defeat in a game) ---------- */
+#hackScreen{position:fixed;inset:0;z-index:200;background:#0d0101;display:flex;align-items:center;justify-content:center;padding:22px clamp(110px,16vw,240px);overflow:hidden;transition:background-color .12s}
+#hackScreen::before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 50% 42%,rgba(180,10,5,.28) 0%,rgba(40,0,0,.12) 46%,rgba(0,0,0,.88) 100%);pointer-events:none;z-index:0}
+#hackScreen::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(0deg,rgba(255,255,255,.022) 0 1px,transparent 1px 3px);pointer-events:none;z-index:1;opacity:.7}
+#hackScreen[hidden]{display:none}
+#hackScreen.flash-on{background:#7a0d08}
+#hackScreen.flash-on::before{background:radial-gradient(ellipse at 50% 42%,rgba(255,30,15,.42) 0%,rgba(90,0,0,.2) 48%,rgba(0,0,0,.82) 100%)}
+.hack-cols{position:absolute;top:0;bottom:0;width:clamp(96px,14vw,220px);overflow:hidden;opacity:.8;pointer-events:none;z-index:1;padding:0 10px}
+.hack-left{left:0;border-right:1px solid rgba(255,70,50,.35)}
+.hack-right{right:0;border-left:1px solid rgba(255,70,50,.35)}
+.hack-track{font-family:"JetBrains Mono",monospace;font-size:13.5px;line-height:1.9;color:#ff7a6b;white-space:pre-wrap;word-break:break-all;animation:hackScroll 10s linear infinite;text-shadow:0 0 6px rgba(255,40,20,.65)}
+.hack-right .hack-track{animation-duration:14s;animation-direction:reverse}
+@keyframes hackScroll{from{transform:translateY(0)}to{transform:translateY(-50%)}}
+.hack-core{position:relative;z-index:2;text-align:center;max-width:540px;width:100%;background:rgba(10,1,1,.96);border:1px solid #ff2418;border-radius:4px;padding:24px 22px 22px;max-height:94dvh;overflow-y:auto;box-shadow:0 0 0 1px rgba(0,0,0,.9),0 0 44px rgba(255,20,8,.38),0 0 120px rgba(255,0,0,.22),inset 0 0 34px rgba(255,0,0,.08)}
+/* Skull — large, cracked, shadowed, glowing eyes. Continuous subtle jitter +
+   a hard glitch snap synced to each 1s flash (flash-on). Decorative motion only:
+   the global reduced-motion rule kills the animation, leaving a static skull. */
+.hack-skull-wrap{position:relative;width:min(240px,62vw);aspect-ratio:1;margin:2px auto 10px;filter:drop-shadow(0 16px 26px rgba(0,0,0,.9))}
+.hack-skull{width:100%;height:100%;object-fit:cover;display:block;border-radius:6px;-webkit-mask-image:radial-gradient(ellipse 78% 78% at 50% 46%,#000 58%,transparent 98%);mask-image:radial-gradient(ellipse 78% 78% at 50% 46%,#000 58%,transparent 98%);animation:skullJitter 3.4s steps(1) infinite,skullBreathe 7s ease-in-out infinite;transform-origin:50% 58%}
+#hackScreen.flash-on .hack-skull{animation:skullGlitch .46s steps(1) 1,skullBreathe 7s ease-in-out infinite;filter:brightness(1.12) contrast(1.08)}
+@keyframes skullBreathe{0%,100%{scale:1}50%{scale:1.022}}
+@keyframes skullJitter{0%,88%{transform:translate(0,0)}89%{transform:translate(-1.5px,.5px)}91%{transform:translate(1.5px,-.5px)}93%{transform:translate(0,0)}96%{transform:translate(.8px,1px)}98%{transform:translate(0,0)}}
+@keyframes skullGlitch{0%{transform:translate(0,0) skewX(0)}18%{transform:translate(-5px,2px) skewX(-4deg)}36%{transform:translate(4px,-2px) skewX(3deg)}54%{transform:translate(-2px,1px) scale(1.015)}72%{transform:translate(3px,0) skewX(-2deg)}100%{transform:translate(0,0)}}
+@keyframes eyePulse{0%,100%{opacity:.82}50%{opacity:1}}
+.hack-kicker{font-family:"JetBrains Mono",monospace;font-size:11px;font-weight:700;letter-spacing:.22em;color:#ff8a7a;text-shadow:0 0 10px rgba(255,40,20,.55)}
+.hack-title{font-family:"Chakra Petch",sans-serif;font-size:clamp(30px,6vw,44px);margin:4px 0 10px;color:#fff;line-height:1.05;text-shadow:0 0 18px rgba(255,30,15,.45),0 2px 0 rgba(0,0,0,.8)}
+.hack-msg{font-family:"JetBrains Mono",monospace;font-size:15.5px;font-weight:700;line-height:1.6;color:#ffd9d4;min-height:52px;margin:0 0 6px;padding-top:10px;border-top:1px solid rgba(255,42,26,.45);text-shadow:0 0 8px rgba(255,40,20,.35)}
+.hack-msg::before{content:">> ";color:#ff2a1a}
+.hack-list{text-align:left;font-family:"JetBrains Mono",monospace;font-size:12.5px;line-height:1.65;color:#ffd9d4;margin:0 auto 8px;max-width:440px;max-height:38dvh;overflow-y:auto}
+.hack-list div{padding:5px 0;border-bottom:1px dashed rgba(255,90,70,.3)}
+.hack-count{font-family:"JetBrains Mono",monospace;font-size:11px;letter-spacing:.12em;color:#ff9a8a;margin-bottom:16px}
+.hack-core .btn-yellow{width:100%}
+.hack-note{font-size:12.5px;color:#d8a49c;line-height:1.55;margin:12px 0 0}
+@media(max-width:560px){
+  #hackScreen{padding:14px 64px}
+  .hack-cols{width:56px;padding:0 5px}
+  .hack-track{font-size:10px}
+  .hack-core{padding:16px 12px}
+  .hack-skull-wrap{width:min(196px,58vw)}
+  .hack-msg{font-size:14px;min-height:46px}
+  .hack-note{font-size:11.5px}
+}
+
+/* ---------- MUSIC BUTTON (original site behaviour) ---------- */
+#musicDock{position:fixed;right:16px;bottom:16px;z-index:90;display:flex;flex-direction:column;align-items:center;gap:7px}
+#musicBtn{width:60px;height:60px;min-height:60px;border-radius:50%;background:var(--yellow);border:none;color:#111;display:flex;align-items:center;justify-content:center;box-shadow:0 10px 26px rgba(0,0,0,.55),0 0 0 4px rgba(20,18,2,.65)}
+#musicBtn svg{width:26px;height:26px}
+#musicBtn:active{transform:scale(.96)}
+#musicState{font-family:"JetBrains Mono",monospace;font-size:9.5px;font-weight:700;letter-spacing:.14em;background:rgba(10,10,11,.85);color:var(--yellow);border:1px solid var(--line);padding:5px 8px;border-radius:99px}
+
+/* Toasts — terminal panels, same design language as the Shadow warning:
+   near-black, sharp corners, a monospace micro-label header with a thin
+   accent rule, scanlines + grain. Yellow for achievements, green for
+   positive (level up / welcome back), red for warnings and defeats.
+   No rounded notification cards anywhere. */
+#toasts{position:fixed;top:14px;left:50%;transform:translateX(-50%);z-index:120;display:flex;flex-direction:column;gap:8px;width:min(92vw,380px);pointer-events:none}
+.toast{position:relative;background:#050505;border:1px solid var(--yellow);border-radius:0;color:var(--ink);box-shadow:0 0 0 1px #000,0 18px 44px rgba(0,0,0,.78);overflow:hidden;animation:tin .28s ease;transition:opacity .35s ease}
+.toast::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(0deg,rgba(255,255,255,.025) 0 1px,transparent 1px 3px);pointer-events:none}
+.toast-head{display:flex;justify-content:space-between;gap:10px;border-bottom:1px solid rgba(255,214,10,.55);padding:6px 12px;font-family:"JetBrains Mono",monospace;font-size:9.5px;font-weight:700;letter-spacing:.18em;color:var(--yellow);background:rgba(50,42,2,.35)}
+.toast-body{padding:10px 12px 11px}
+.toast b{display:block;font-family:"JetBrains Mono",monospace;font-size:13.5px;font-weight:700;line-height:1.45;animation:typeIn .45s steps(22) both}
+.toast .toast-sub{display:block;font-size:12.5px;color:#b9b9b0;line-height:1.5;margin-top:3px}
+.toast.kind-ok{border-color:var(--green)}
+.toast.kind-ok .toast-head{color:var(--green);border-bottom-color:rgba(61,220,132,.5);background:rgba(4,40,20,.35)}
+.toast.kind-bad,.toast.kind-warn{border-color:#ff2a1a;box-shadow:0 0 0 1px #000,0 18px 44px rgba(0,0,0,.78),0 0 30px rgba(255,20,8,.14)}
+.toast.kind-bad .toast-head,.toast.kind-warn .toast-head{color:#ff8a7a;border-bottom-color:rgba(255,42,26,.55);background:rgba(60,2,0,.4)}
+@keyframes tin{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:none}}
+@keyframes typeIn{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
+
+/* Modals (secret + reset confirm) */
+.modal{position:fixed;inset:0;z-index:130;background:rgba(0,0,0,.88);display:none;align-items:center;justify-content:center;padding:20px}
+.modal.open{display:flex}
+.secret-box{background:var(--panel);border:2px solid var(--yellow);border-radius:16px;max-width:420px;width:100%;padding:26px;text-align:center}
+.secret-box h3{font-family:"Chakra Petch",sans-serif;font-size:24px;margin:0 0 8px}
+.secret-box h3 span{color:var(--yellow)}
+.secret-box p{color:var(--muted);line-height:1.6;font-size:15px}
+.secret-code{font-family:"JetBrains Mono",monospace;background:#0d0d0f;border:1px dashed var(--yellow);border-radius:10px;padding:13px;color:var(--yellow);font-weight:700;letter-spacing:.06em;margin:14px 0}
+.secret-box .btn-yellow{width:100%}
+.modal-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:16px}
+.btn-danger{background:var(--red);color:#161616;border:none;border-radius:10px;font-family:"Chakra Petch",sans-serif;font-weight:700;font-size:14px;padding:13px 10px;min-height:50px}
+.btn-cancel{background:var(--panel2);color:var(--ink);border:1px solid var(--line);border-radius:10px;font-weight:700;font-size:14px;padding:13px 10px;min-height:50px}
