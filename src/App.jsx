@@ -1,3 +1,4 @@
+import { Analytics } from '@vercel/analytics/react';
 import StormBackground from './components/StormBackground.jsx';
 import TerminalMessages from './components/TerminalMessages.jsx';
 import PressStartGate from './components/PressStartGate.jsx';
@@ -43,6 +44,7 @@ export default function App() {
       <ResetModal />
       <ShadowProtocol />
       <TrollLayer />
+      <Analytics />
     </>
   );
 }
