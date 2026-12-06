@@ -10,16 +10,18 @@ export default function Arcade() {
     <section className="card game-card" aria-label="Arcade — five offline games">
       <h2>Arcade <em>5 games · Offline · Waves 1–100</em></h2>
       <div className="phone-access" id="phoneAccess" aria-label="Choose a game">
-        <p className="pa-note">Pick a game. Your best score and wave are on each door — no frame, full phone width once you are in.</p>
+        <p className="pa-note">Pick a game — it opens on the whole screen.</p>
         <div className="pa-list" id="phoneAccessList"></div>
       </div>
       <div className="phone-gamebar" id="phoneGamebar" hidden>
-        <button type="button" id="phoneBackBtn">&lt; LOBBY</button>
-        <div className="pgb-mid"><strong id="phoneGameName">GAME</strong><span id="phoneGameStats">LVL 1</span></div>
-        <button type="button" id="phoneFullscreenBtn" aria-label="Fullscreen">⛶ FULL</button>
-        <button type="button" id="phonePauseBtn" aria-haspopup="true">II MENU</button>
+        <div className="pgb-score"><span id="phoneHudScore">0</span><small id="phoneHudSub">WAVE 1</small></div>
+        <div className="pgb-mini"><span id="phoneHudA">COMBO ×1</span><span id="phoneHudB">SPEED ×1.0</span></div>
+        <button type="button" id="phonePauseBtn" className="pgb-stop" aria-label="Stop — stats, resume, back to lobby" aria-haspopup="true">■</button>
         <div className="phone-pausemenu" id="phonePauseMenu" hidden>
+          <strong id="phoneGameName">GAME</strong>
+          <div className="ppm-stats" id="phonePanelStats"></div>
           <button type="button" id="phoneResumeBtn">RESUME</button>
+          <button type="button" id="phoneFullscreenBtn">EXIT FULLSCREEN</button>
           <button type="button" id="phoneQuitBtn">BACK TO LOBBY</button>
         </div>
       </div>

@@ -15,21 +15,44 @@ function statsLine(id) {
 }
 function renderAccess() {
   const list = $('phoneAccessList'); if (!list) return;
-  list.innerHTML = GAME_IDS.map(function (id) {
+  list.innerHTML = GAME_IDS.map(function (id, i) {
     return '<button type="button" class="pa-door" data-enter-game="' + id + '">' +
-      '<span class="pa-name">' + GAME_NAMES[id].toUpperCase() + '</span>' +
-      '<span class="pa-stats">' + statsLine(id) + '</span>' +
-      '<span class="pa-enter">ENTER &gt;</span></button>';
+      '<span class="pa-idx">0' + (i + 1) + '</span>' +
+      '<span class="pa-main"><span class="pa-name">' + GAME_NAMES[id] + '</span>' +
+      '<span class="pa-stats">' + statsLine(id) + '</span></span>' +
+      '<span class="pa-enter" aria-hidden="true">›</span></button>';
   }).join('');
   list.querySelectorAll('[data-enter-game]').forEach(function (b) {
     b.addEventListener('click', function () { enter(b.dataset.enterGame); });
   });
 }
+const HUD_MAP = {
+  storm:   { score: 'hudScore', sub: ['WAVE', 'hudWave'], a: ['COMBO', 'hudCombo'], b: ['SPEED', 'hudSpeed'] },
+  debug:   { score: 'dScore', sub: ['WAVE', 'dWave'], a: ['SQUASHED', 'dSquashed'], b: ['BEST', 'dBest'] },
+  breaker: { score: 'bScore', sub: ['WAVE', 'bWave'], a: ['SEQUENCE', 'bSeq'], b: ['BEST', 'bBest'] },
+  reflex:  { score: 'rScore', sub: ['WAVE', 'rWave'], a: ['TARGET', 'rTarget'], b: ['LAST', 'rLast'] },
+  snake:   { score: 'sScore', sub: ['WAVE', 'sWave'], a: ['SHARDS', 'sShards'], b: ['LENGTH', 'sLen'] }
+};
+function hudText(id) { const el = $(id); return el ? el.textContent.trim() : '—'; }
 function refreshBar() {
   if (!current) return;
-  $('phoneGameName').textContent = GAME_NAMES[current].toUpperCase();
-  $('phoneGameStats').textContent = 'LVL ' + levelInfo(save.xp).level + ' · ' + statsLine(current);
+  const m = HUD_MAP[current];
+  $('phoneGameName').textContent = GAME_NAMES[current].toUpperCase() + ' · LVL ' + levelInfo(save.xp).level;
+  $('phoneHudScore').textContent = hudText(m.score);
+  $('phoneHudSub').textContent = m.sub[0] + ' ' + hudText(m.sub[1]);
+  $('phoneHudA').textContent = m.a[0] + ' ' + hudText(m.a[1]);
+  $('phoneHudB').textContent = m.b[0] + ' ' + hudText(m.b[1]);
+  // Full stats for the stop panel, read from the game's own HUD chips.
+  const panel = document.querySelector('[data-game-panel="' + current + '"]');
+  const chips = panel ? panel.querySelectorAll('.hud-chip') : [];
+  $('phonePanelStats').innerHTML = Array.prototype.map.call(chips, function (c) {
+    const k = c.querySelector('.hk'), v = c.querySelector('.hv');
+    let val = v ? v.textContent.trim() : '';
+    if (!val && v) val = v.querySelectorAll('i:not(.off)').length + ' / ' + v.querySelectorAll('i').length;
+    return '<div><span>' + (k ? k.textContent.trim() : '') + '</span><b>' + val + '</b></div>';
+  }).join('') + '<div><span>SAVED</span><b>' + statsLine(current) + '</b></div>';
 }
+setInterval(function () { if (current && mq.matches) refreshBar(); }, 250);
 function enter(id) {
   current = id;
   setActiveGame(id);
@@ -39,6 +62,8 @@ function enter(id) {
   $('phonePauseMenu').hidden = true;
   refreshBar();
   document.querySelector('.game-card').scrollIntoView({ block: 'start' });
+  // Entering a game = whole screen (door tap is the user gesture).
+  toggleGameFullscreen(document.querySelector('.game-card'), $('phoneFullscreenBtn'), true);
 }
 function pauseIfRunning() {
   const btn = current && $(PAUSE_BTN[current]);
@@ -63,7 +88,6 @@ function applyMode() {
     if (current && !document.fullscreenElement && window.innerWidth > 950) exitToLobby();
   }
 }
-$('phoneBackBtn').addEventListener('click', exitToLobby);
 $('phoneQuitBtn').addEventListener('click', exitToLobby);
 $('phonePauseBtn').addEventListener('click', function () {
   const menu = $('phonePauseMenu');
@@ -83,7 +107,8 @@ applyMode();
 // FULL button puts the whole game card into the Fullscreen API so the game
 // takes the entire phone screen; landscape lock where supported, graceful
 // fallback (portrait fullscreen still fills the viewport) everywhere else.
-async function toggleGameFullscreen(container, btn) {
+async function toggleGameFullscreen(container, btn, forceEnter) {
+  if (forceEnter && (document.fullscreenElement || (container && container.classList.contains('pseudo-fullscreen')))) return;
   if (document.fullscreenElement) { await document.exitFullscreen().catch(function () {}); return; }
   if (container && container.classList.contains('pseudo-fullscreen')) {
     container.classList.remove('pseudo-fullscreen'); syncFullscreenBtn(); return;
@@ -108,7 +133,7 @@ function syncFullscreenBtn() {
   const on = !!document.fullscreenElement || !!document.querySelector('.pseudo-fullscreen');
   document.body.classList.toggle('game-fullscreen', on);
   const b = $('phoneFullscreenBtn');
-  if (b) b.textContent = on ? '⛶ EXIT' : '⛶ FULL';
+  if (b) b.textContent = on ? 'EXIT FULLSCREEN' : 'FULLSCREEN';
   const db = $('darkFullscreenBtn');
   if (db) db.textContent = on ? '⛶ EXIT FULLSCREEN' : '⛶ FULLSCREEN';
   if (!on && screen.orientation && screen.orientation.unlock) {

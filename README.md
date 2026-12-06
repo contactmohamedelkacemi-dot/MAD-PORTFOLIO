@@ -1,5 +1,12 @@
 # MAD://LOBBY — React JSX project
 
+**v4 (2026-12-06):** approved pixel avatar (neutral, bigger cat, square, no
+frame/aura); clean numbered game doors; entering a phone game opens it on
+the whole screen with a minimal HUD (score top-left, small combo/speed
+numbers, stop icon top-right opening full stats + resume / exit fullscreen /
+back to lobby, no big stat boxes); HACKSIDE tap fixed with an early
+delegated handler.
+
 The exact MAD://LOBBY artifact, converted to a professional React + Vite
 project: every part of the index is its own JSX component file, all assembled
 in **one page** (`src/App.jsx`). Same look, same copy, same features, same

@@ -4,7 +4,7 @@ export default function CharacterCard() {
     <section className="card char-card" aria-label="Character">
       <div className="avatar-wrap">
         <button className="avatar-btn" id="avatarBtn" type="button" aria-label="Portrait of Mad — tap it five times for a surprise">
-          <img src="/assets/avatar-pixel.png" alt="Pixel-art portrait of Mad — hood up, curly hair, black balaclava, small black cat on his shoulder" width="512" height="512" />
+          <img src="/assets/avatar-pixel.webp" alt="Pixel-art portrait of Mad — black curly hair, glasses, hoodie, bigger black cat beside him" width="512" height="512" />
         </button>
       </div>
       <div className="tap-hint" id="tapHint">Tap the portrait &times; <span id="tapCount">0</span>/5 — something is hidden here</div>

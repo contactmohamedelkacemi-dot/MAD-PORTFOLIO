@@ -147,3 +147,45 @@ html{overscroll-behavior-y:none}
 /* pseudo-fullscreen fallback fills screen where Fullscreen API is absent */
 .game-card.pseudo-fullscreen,.dark-games-card.pseudo-fullscreen{position:fixed;inset:0;z-index:999;width:100vw;height:100dvh;max-width:none;margin:0;padding:0 0 12px;border:none;border-radius:0;background:#0a0a0b;overflow-y:auto;overscroll-behavior:contain}
 .dark-games-card.pseudo-fullscreen{padding:14px 12px}
+
+/* ---------- v4: clean doors, minimal HUD, whole-screen game ---------- */
+@media(max-width:640px),(orientation:landscape) and (max-height:500px) and (max-width:950px){
+  .pa-list{gap:0;border-top:1px solid var(--line)}
+  .pa-door{display:flex;align-items:center;gap:14px;width:100%;text-align:left;background:transparent;border:none;border-bottom:1px solid var(--line);border-radius:0;color:var(--ink);padding:16px 4px;min-height:64px;margin:0!important}
+  .pa-door:active{background:rgba(255,255,255,.04)}
+  .pa-idx{font-family:"JetBrains Mono",monospace;font-size:11px;color:var(--muted2);flex:none}
+  .pa-main{flex:1;min-width:0;display:block}
+  .pa-name{display:block;font-family:"Chakra Petch",sans-serif;font-weight:700;font-size:17px;letter-spacing:.02em}
+  .pa-stats{display:block;font-family:"JetBrains Mono",monospace;font-size:10.5px;color:var(--muted);margin-top:3px}
+  .pa-enter{font-size:22px;color:var(--muted);flex:none;line-height:1}
+  /* minimal HUD bar: score left, small numbers, stop icon right */
+  .phone-gamebar{gap:12px;padding:6px 10px;min-height:48px}
+  .pgb-score{display:flex;align-items:baseline;gap:8px;flex:none}
+  .pgb-score span{font-family:"Chakra Petch",sans-serif;font-weight:700;font-size:20px;color:var(--yellow);line-height:1}
+  .pgb-score small{font-family:"JetBrains Mono",monospace;font-size:10px;color:var(--muted)}
+  .pgb-mini{flex:1;display:flex;gap:14px;justify-content:center;font-family:"JetBrains Mono",monospace;font-size:11px;color:var(--muted);white-space:nowrap}
+  .phone-gamebar>button.pgb-stop{flex:none;width:44px;height:44px;min-height:44px;padding:0;font-size:15px;color:#ff6a5c;background:transparent;border:1px solid var(--line);border-radius:8px}
+  .phone-pausemenu{min-width:min(78vw,300px);padding:14px}
+  .phone-pausemenu strong{font-family:"Chakra Petch",sans-serif;font-size:15px;letter-spacing:.04em}
+  .ppm-stats{display:grid;gap:5px;margin:10px 0 12px;font-family:"JetBrains Mono",monospace;font-size:11.5px}
+  .ppm-stats div{display:flex;justify-content:space-between;gap:16px}
+  .ppm-stats span{color:var(--muted2);letter-spacing:.1em}
+  .ppm-stats b{color:var(--ink);font-weight:700;text-align:right}
+  /* no big stat boxes in phone game view */
+  body.phone-in-game .game-card .game-hud{display:none}
+  body.phone-in-game .game-card .game-controls{margin:8px 10px 0}
+}
+/* whole-screen game: arena fills remaining height */
+.game-card:fullscreen,.game-card.pseudo-fullscreen{display:flex;flex-direction:column;overflow:hidden;padding:0}
+.game-card:fullscreen .game-panel.active,.game-card.pseudo-fullscreen .game-panel.active{flex:1;display:flex;flex-direction:column;min-height:0}
+.game-card:fullscreen .arena-wrap,.game-card.pseudo-fullscreen .arena-wrap{flex:1;min-height:0;border:none;border-radius:0}
+.game-card:fullscreen #gameCanvas,.game-card.pseudo-fullscreen #gameCanvas{width:100%;height:100%;max-height:none;object-fit:contain}
+.game-card:fullscreen .arena-dom,.game-card.pseudo-fullscreen .arena-dom{flex:1;height:auto;min-height:0;border:none;border-radius:0}
+.game-card:fullscreen .reflex-stage,.game-card.pseudo-fullscreen .reflex-stage{flex:1;height:auto;min-height:0;border:none;border-radius:0}
+.game-card:fullscreen .pads,.game-card.pseudo-fullscreen .pads{flex:1;width:100%;max-width:none;padding:10px;align-content:stretch}
+.game-card:fullscreen .pad,.game-card.pseudo-fullscreen .pad{height:auto;min-height:110px}
+.game-card:fullscreen #snakeCanvas,.game-card.pseudo-fullscreen #snakeCanvas{flex:1;min-height:0;width:100%;height:100%;object-fit:contain}
+.game-card:fullscreen .game-controls,.game-card.pseudo-fullscreen .game-controls{margin:8px 10px 10px}
+.game-card:fullscreen .dpad,.game-card.pseudo-fullscreen .dpad{margin:6px auto 10px}
+.game-card:fullscreen .arena-wrap,.game-card.pseudo-fullscreen .arena-wrap{display:flex;flex-direction:column}
+.game-card:fullscreen .arena-dom,.game-card.pseudo-fullscreen .arena-dom{flex:1}

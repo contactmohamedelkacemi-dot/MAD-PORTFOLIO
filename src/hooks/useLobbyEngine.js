@@ -36,6 +36,16 @@ export default function useLobbyEngine() {
   useEffect(() => {
     if (startedRef.current) return;
     startedRef.current = true;
+    // HACKSIDE must respond even if a later engine module is slow/fails:
+    // bind a delegated fallback immediately (direct handler in hackside.js
+    // also fires; open/close are guarded, so double-fire is harmless).
+    document.addEventListener('click', async (e) => {
+      const open = e.target.closest && e.target.closest('#openDarksideBtn');
+      const close = e.target.closest && e.target.closest('#closeDarksideBtn');
+      if (!open && !close) return;
+      const hackside = await import('../lib/hackside.js');
+      if (open) hackside.openDarkside(); else hackside.closeDarkside();
+    });
     (async () => {
       let core;
       for (const load of ENGINE_MODULES) {

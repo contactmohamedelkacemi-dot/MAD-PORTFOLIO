@@ -26,7 +26,7 @@
   .server-pill{display:none}
 }
 /* HACKSIDE top button — terminal style, red skull with an alert badge above it */
-.hack-top-btn{grid-area:hack;display:flex;align-items:center;gap:10px;background:#0a0000;color:#fff;border:1px solid #ff2a1a;border-radius:0;padding:8px 14px 8px 10px;min-height:54px;box-shadow:0 0 0 1px #000,0 0 18px rgba(255,20,8,.22);font-family:"JetBrains Mono",monospace;text-align:left;flex:none}
+.hack-top-btn{position:relative;z-index:6;pointer-events:auto;touch-action:manipulation;cursor:pointer;grid-area:hack;display:flex;align-items:center;gap:10px;background:#0a0000;color:#fff;border:1px solid #ff2a1a;border-radius:0;padding:8px 14px 8px 10px;min-height:54px;box-shadow:0 0 0 1px #000,0 0 18px rgba(255,20,8,.22);font-family:"JetBrains Mono",monospace;text-align:left;flex:none}
 .hack-top-btn:active{transform:scale(.97)}
 .hack-top-btn:focus-visible{outline:2px solid #ff2a1a;outline-offset:2px}
 .hack-ico{position:relative;width:34px;height:34px;flex:none;color:#ff2a1a;margin-top:5px}
