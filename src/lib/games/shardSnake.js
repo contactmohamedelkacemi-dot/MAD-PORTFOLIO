@@ -35,13 +35,14 @@ export function snakePlaceShard(){
   }
 }
 export function snakeDraw(){
-  sctx.clearRect(0,0,640,440);
-  var grad=sctx.createRadialGradient(320,160,60,320,220,480);
+  var SW=COLS*CELL, SH=ROWS*CELL;
+  sctx.clearRect(0,0,SW,SH);
+  var grad=sctx.createRadialGradient(SW/2,SH*0.36,60,SW/2,SH/2,Math.max(SW,SH)*0.75);
   grad.addColorStop(0,"#141419"); grad.addColorStop(1,"#070708");
-  sctx.fillStyle=grad; sctx.fillRect(0,0,640,440);
+  sctx.fillStyle=grad; sctx.fillRect(0,0,SW,SH);
   sctx.strokeStyle="rgba(255,214,10,0.05)"; sctx.lineWidth=1; sctx.beginPath();
-  for(var gx=0;gx<=640;gx+=CELL){ sctx.moveTo(gx,0); sctx.lineTo(gx,440); }
-  for(var gy=0;gy<=440;gy+=CELL){ sctx.moveTo(0,gy); sctx.lineTo(640,gy); }
+  for(var gx=0;gx<=SW;gx+=CELL){ sctx.moveTo(gx,0); sctx.lineTo(gx,SH); }
+  for(var gy=0;gy<=SH;gy+=CELL){ sctx.moveTo(0,gy); sctx.lineTo(SW,gy); }
   sctx.stroke();
   if(S.shard){
     sctx.save(); sctx.translate(S.shard.x*CELL+CELL/2,S.shard.y*CELL+CELL/2);
@@ -82,7 +83,7 @@ export function snakeTick(){
 export function snakeStart(){
   ensureAudio();
   clearTimeout(S.timer);
-  S.snake=[{x:8,y:11},{x:7,y:11},{x:6,y:11},{x:5,y:11}];
+  var cy=Math.floor(ROWS/2); S.snake=[{x:8,y:cy},{x:7,y:cy},{x:6,y:cy},{x:5,y:cy}];
   S.dir={x:1,y:0}; S.nextDir={x:1,y:0};
   S.score=0; S.eaten=0; S.wave=1; S.over=false;
   S.running=true; S.paused=false;
@@ -142,5 +143,16 @@ SC.addEventListener("touchend",function(e){ e.preventDefault();
   if(Math.abs(dx)>Math.abs(dy)) snakeSetDir(dx>0?1:-1,0); else snakeSetDir(0,dy>0?1:-1);
   swipeStart=null;
 },{passive:false});
+export function snakeFitArena(){
+  var phone=document.body.classList.contains("phone-in-game");
+  var aspect=phone?window.innerWidth/Math.max(1,window.innerHeight):32/22;
+  COLS=Math.max(12,Math.round(Math.sqrt(704*aspect))); ROWS=Math.max(12,Math.round(704/COLS));
+  sctx=fitCanvas(SC,COLS*CELL,ROWS*CELL);
+  S.snake.forEach(function(seg){ seg.x=Math.min(seg.x,COLS-1); seg.y=Math.min(seg.y,ROWS-1); });
+  if(S.shard){ S.shard.x=Math.min(S.shard.x,COLS-1); S.shard.y=Math.min(S.shard.y,ROWS-1); }
+  snakeDraw();
+}
+window.addEventListener("resize",snakeFitArena,{passive:true});
+document.addEventListener("fullscreenchange",function(){ setTimeout(snakeFitArena,60); });
 S.snake=[{x:8,y:11},{x:7,y:11},{x:6,y:11},{x:5,y:11}]; S.shard={x:20,y:11};
 snakeDraw(); sHud();

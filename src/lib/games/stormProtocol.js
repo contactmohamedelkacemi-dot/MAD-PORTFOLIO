@@ -211,14 +211,15 @@ export function gameLoop(ts){
   drawGame();
 }
 var bgCanvas=document.createElement("canvas"); bgCanvas.width=GW; bgCanvas.height=GH;
-(function(){ var b=bgCanvas.getContext("2d");
+function paintBg(){ bgCanvas.width=GW; bgCanvas.height=GH; var b=bgCanvas.getContext("2d");
   var grad=b.createRadialGradient(GW/2,GH*0.35,60,GW/2,GH/2,GW*0.75);
   grad.addColorStop(0,"#141419"); grad.addColorStop(1,"#070708");
   b.fillStyle=grad; b.fillRect(0,0,GW,GH);
   b.strokeStyle="rgba(255,214,10,0.05)"; b.lineWidth=1; b.beginPath();
   for(var gx=0;gx<=GW;gx+=40){ b.moveTo(gx,0); b.lineTo(gx,GH); }
   for(var gy=0;gy<=GH;gy+=40){ b.moveTo(0,gy); b.lineTo(GW,gy); }
-  b.stroke(); })();
+  b.stroke(); }
+paintBg();
 export function drawGame(){
   gtx.save();
   gtx.clearRect(0,0,GW,GH);
@@ -282,6 +283,17 @@ export function drawGame(){
 (function(){ var grad=gtx.createRadialGradient(GW/2,GH*0.35,60,GW/2,GH/2,GW*0.75); grad.addColorStop(0,"#141419"); grad.addColorStop(1,"#070708"); gtx.fillStyle=grad; gtx.fillRect(0,0,GW,GH);
   gtx.fillStyle="#ffd60a"; gtx.beginPath(); gtx.arc(GW/2,GH-70,12,0,7); gtx.fill();
   gtx.fillStyle="#111"; gtx.beginPath(); gtx.arc(GW/2,GH-70,5.5,0,7); gtx.fill(); })();
+export function stormFitArena(){
+  var phone=document.body.classList.contains("phone-in-game");
+  var aspect=phone?window.innerWidth/Math.max(1,window.innerHeight):640/440;
+  var area=640*440;
+  GW=Math.round(Math.sqrt(area*aspect)); GH=Math.round(area/GW);
+  gtx=fitCanvas(gc,GW,GH); paintBg();
+  G.px=Math.max(14,Math.min(GW-14,G.px)); G.py=Math.max(14,Math.min(GH-14,G.py));
+  gcRect=null; if(!G.running) drawGame();
+}
+window.addEventListener("resize",stormFitArena,{passive:true});
+document.addEventListener("fullscreenchange",function(){ setTimeout(stormFitArena,60); });
 hud();
 
 $("gameStartBtn").addEventListener("click",startGame);

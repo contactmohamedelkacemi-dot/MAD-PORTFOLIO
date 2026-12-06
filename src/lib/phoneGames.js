@@ -6,6 +6,8 @@ import { save, GAME_IDS, GAME_NAMES, levelInfo } from './core.js';
 import { setActiveGame } from './arcade.js';
 
 const PAUSE_BTN = { storm: 'gamePauseBtn', debug: 'debugPauseBtn', breaker: 'breakerPauseBtn', reflex: 'reflexPauseBtn', snake: 'snakePauseBtn' };
+const START_BTN = { storm: 'gameStartBtn', debug: 'debugStartBtn', breaker: 'breakerStartBtn', reflex: 'reflexStartBtn', snake: 'snakeStartBtn' };
+const LIVES_EL = { storm: 'hudLives', debug: 'dLives', breaker: 'bLives', reflex: 'rLives', snake: null };
 const mq = window.matchMedia('(max-width:640px), ((orientation:landscape) and (max-height:500px) and (max-width:950px))');
 let current = null;
 
@@ -42,6 +44,15 @@ function refreshBar() {
   $('phoneHudSub').textContent = m.sub[0] + ' ' + hudText(m.sub[1]);
   $('phoneHudA').textContent = m.a[0] + ' ' + hudText(m.a[1]);
   $('phoneHudB').textContent = m.b[0] + ' ' + hudText(m.b[1]);
+  const hearts = $('phoneHearts');
+  if (hearts) {
+    const src = LIVES_EL[current] && $(LIVES_EL[current]);
+    const total = 3;
+    const on = src ? src.querySelectorAll('i:not(.off)').length : 3;
+    hearts.innerHTML = Array.from({length: total}, function (_, i) { return '<i class="' + (i < on ? '' : 'off') + '"></i>'; }).join('');
+  }
+  const dash = $('phoneDashBtn');
+  if (dash) { dash.hidden = current !== 'storm'; const db = $('dashBtn'); if (db) { dash.textContent = db.textContent; dash.disabled = db.disabled; } }
   // Full stats for the stop panel, read from the game's own HUD chips.
   const panel = document.querySelector('[data-game-panel="' + current + '"]');
   const chips = panel ? panel.querySelectorAll('.hud-chip') : [];
@@ -53,14 +64,29 @@ function refreshBar() {
   }).join('') + '<div><span>SAVED</span><b>' + statsLine(current) + '</b></div>';
 }
 setInterval(function () { if (current && mq.matches) refreshBar(); }, 250);
+let rotateTimer = null;
+function showRotateHint() {
+  const hint = $('rotateHint'); if (!hint) return;
+  if (window.innerWidth > window.innerHeight) { hint.hidden = true; return; }
+  hint.hidden = false;
+  hint.classList.remove('rh-play'); void hint.offsetWidth; hint.classList.add('rh-play');
+  clearTimeout(rotateTimer);
+  rotateTimer = setTimeout(function () { hint.hidden = true; }, 2400);
+}
+window.addEventListener('resize', function () {
+  const hint = $('rotateHint');
+  if (hint && window.innerWidth > window.innerHeight) hint.hidden = true;
+});
 function enter(id) {
   current = id;
+  showRotateHint();
   setActiveGame(id);
   document.body.classList.add('phone-in-game');
   $('phoneAccess').hidden = true;
   $('phoneGamebar').hidden = false;
   $('phonePauseMenu').hidden = true;
   refreshBar();
+  window.dispatchEvent(new Event('resize'));
   document.querySelector('.game-card').scrollIntoView({ block: 'start' });
   // Entering a game = whole screen (door tap is the user gesture).
   toggleGameFullscreen(document.querySelector('.game-card'), $('phoneFullscreenBtn'), true);
@@ -89,6 +115,15 @@ function applyMode() {
   }
 }
 $('phoneQuitBtn').addEventListener('click', exitToLobby);
+const rotateHintEl = $('rotateHint');
+if (rotateHintEl) rotateHintEl.addEventListener('click', function () { rotateHintEl.hidden = true; });
+$('phoneRestartBtn').addEventListener('click', function () {
+  $('phonePauseMenu').hidden = true;
+  const btn = current && $(START_BTN[current]);
+  if (btn) btn.click();
+});
+const phoneDash = $('phoneDashBtn');
+if (phoneDash) phoneDash.addEventListener('click', function () { const db = $('dashBtn'); if (db && !db.disabled) db.click(); });
 $('phonePauseBtn').addEventListener('click', function () {
   const menu = $('phonePauseMenu');
   const opening = menu.hidden;

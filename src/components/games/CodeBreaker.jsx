@@ -16,6 +16,11 @@ export default function CodeBreaker() {
           <button type="button" className="pad" data-pad="2">10</button>
           <button type="button" className="pad" data-pad="3">11</button>
         </div>
+        <div className="game-overlay" id="breakerOverlay">
+          <h3 id="breakerOverlayTitle">SEQUENCE <span>LOST</span></h3>
+          <p id="breakerOverlayText"></p>
+          <button className="btn-yellow" id="breakerOverlayBtn" type="button">TRY AGAIN</button>
+        </div>
         <div className="game-controls">
           <button type="button" id="breakerStartBtn" className="primary">START</button>
           <button type="button" id="breakerPauseBtn" disabled>PAUSE</button>

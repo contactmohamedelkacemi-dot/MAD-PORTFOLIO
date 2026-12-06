@@ -56,8 +56,8 @@
 /* Character */
 .char-card{text-align:center;padding-top:20px}
 .avatar-wrap{position:relative;width:182px;height:182px;margin:10px auto 0}
-.avatar-btn{background:none;border:none;padding:0;border-radius:0;position:relative;line-height:0;width:100%;height:100%;overflow:visible;display:block;min-height:0;box-shadow:none;cursor:pointer}
-.avatar-btn img{width:100%;height:100%;object-fit:cover;display:block;image-rendering:pixelated}
+.avatar-btn{background:none;border:none;padding:0;border-radius:50%;position:relative;line-height:0;width:100%;height:100%;overflow:hidden;display:block;min-height:0;box-shadow:none;cursor:pointer}
+.avatar-btn img{width:100%;height:100%;object-fit:cover;display:block;image-rendering:pixelated;border-radius:50%}
 .avatar-btn:active{transform:scale(.99)}
 .tap-hint{font-family:"JetBrains Mono",monospace;font-size:11px;color:var(--muted2);margin-top:10px}
 body.shadow-mode .avatar-btn{box-shadow:none}

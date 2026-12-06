@@ -30,6 +30,7 @@ export function lightPad(n,ms){
 }
 export function breakerStart(){
   ensureAudio();
+  $("breakerOverlay").classList.remove("show");
   bClearTimers();
   B.score=0; B.wave=1; B.shields=3; B.seq=[]; B.input=0; B.over=false;
   B.running=true; B.paused=false; B.accepting=false;
@@ -66,8 +67,12 @@ export function breakerFinish(won){
   if(B.score>B.best) B.best=B.score;
   $("breakerPauseBtn").disabled=true;
   bHud();
-  if(won) bStatus("<strong>SYSTEM BROKEN.</strong> Wave 100 sequence cleared. Final score: "+B.score+". Press START to go again.");
-  else bStatus("<strong>SEQUENCE LOST.</strong> Final score: "+B.score+" · Wave reached: "+B.wave+". "+registerLoss("breaker")+" Press START to retry.");
+  var msg = won ? "Wave 100 sequence cleared. Final score: "+B.score+"." : "Final score: "+B.score+" · Wave reached: "+B.wave+". "+registerLoss("breaker");
+  bStatus("<strong>"+(won?"SYSTEM BROKEN.":"SEQUENCE LOST.")+"</strong> "+msg);
+  $("breakerOverlayTitle").innerHTML = won ? "SYSTEM <span>BROKEN</span>" : "SEQUENCE <span>LOST</span>";
+  $("breakerOverlayText").textContent = msg;
+  $("breakerOverlayBtn").textContent = won ? "GO AGAIN" : "TRY AGAIN";
+  $("breakerOverlay").classList.add("show");
   addLog("GAME","Code Breaker "+(won?"cleared at wave 100":"over on wave "+B.wave)+". Final score "+B.score+".");
   awardRun("breaker",B.score,B.wave);
   blip(won?880:150,0.25,won?"triangle":"sawtooth",0.05);
@@ -111,6 +116,7 @@ document.querySelectorAll(".pad").forEach(function(p){
   });
 });
 $("breakerStartBtn").addEventListener("click",breakerStart);
+$("breakerOverlayBtn").addEventListener("click",breakerStart);
 $("breakerRestartBtn").addEventListener("click",breakerStart);
 $("breakerPauseBtn").addEventListener("click",function(){ if(B.paused) breakerResume(); else breakerPause(false); });
 bHud();
