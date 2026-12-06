@@ -23,15 +23,20 @@ export default function Arcade() {
           <button type="button" id="phoneResumeBtn">RESUME</button>
           <button type="button" id="phoneRestartBtn">RESTART</button>
           <button type="button" id="phoneFullscreenBtn">EXIT FULLSCREEN</button>
+          <button type="button" id="phoneGamesLobbyBtn">BACK TO GAMES LOBBY</button>
           <button type="button" id="phoneQuitBtn">BACK TO LOBBY</button>
         </div>
         <button type="button" id="phoneDashBtn" className="pgb-dash" hidden>DASH</button>
         <div className="pgb-hearts" id="phoneHearts" aria-label="Shield hearts"><i></i><i></i><i></i></div>
       </div>
-      <div className="rotate-hint" id="rotateHint" hidden aria-hidden="true">
+      <div className="rotate-hint" id="rotateHint" hidden role="dialog" aria-label="Choose phone orientation">
         <div className="rh-phone"><span></span></div>
-        <strong>ROTATE YOUR PHONE</strong>
-        <small>Landscape = full screen game</small>
+        <strong>ROTATE YOUR PHONE?</strong>
+        <small>Landscape or portrait — the game stays full screen either way.</small>
+        <div className="rh-actions">
+          <button type="button" id="rotateChoiceBtn">ROTATE</button>
+          <button type="button" id="keepPortraitBtn">KEEP PORTRAIT</button>
+        </div>
       </div>
       <div className="game-tabs" role="tablist" aria-label="Choose a game">
         <button type="button" className="active" data-game-tab="storm" role="tab"><span className="gt-name">STORM PROTOCOL</span><span className="gt-best" id="gtBest-storm">BEST WAVE 0</span></button>

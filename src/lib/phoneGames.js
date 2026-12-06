@@ -64,15 +64,15 @@ function refreshBar() {
   }).join('') + '<div><span>SAVED</span><b>' + statsLine(current) + '</b></div>';
 }
 setInterval(function () { if (current && mq.matches) refreshBar(); }, 250);
-let rotateTimer = null;
 function showRotateHint() {
   const hint = $('rotateHint'); if (!hint) return;
   if (window.innerWidth > window.innerHeight) { hint.hidden = true; return; }
+  // Longer choice prompt: animation loops until the player chooses
+  // ROTATE / KEEP PORTRAIT, or physically rotates to landscape.
   hint.hidden = false;
   hint.classList.remove('rh-play'); void hint.offsetWidth; hint.classList.add('rh-play');
-  clearTimeout(rotateTimer);
-  rotateTimer = setTimeout(function () { hint.hidden = true; }, 2400);
 }
+function hideRotateHint() { const hint = $('rotateHint'); if (hint) hint.hidden = true; }
 window.addEventListener('resize', function () {
   const hint = $('rotateHint');
   if (hint && window.innerWidth > window.innerHeight) hint.hidden = true;
@@ -89,21 +89,32 @@ function enter(id) {
   window.dispatchEvent(new Event('resize'));
   document.querySelector('.game-card').scrollIntoView({ block: 'start' });
   // Entering a game = whole screen (door tap is the user gesture).
-  toggleGameFullscreen(document.querySelector('.game-card'), $('phoneFullscreenBtn'), true);
+  toggleGameFullscreen(document.querySelector('.game-card'), $('phoneFullscreenBtn'), true, false);
 }
 function pauseIfRunning() {
   const btn = current && $(PAUSE_BTN[current]);
   if (btn && !btn.disabled && btn.textContent.trim() === 'PAUSE') btn.click();
 }
-function exitToLobby() {
+function exitGame() {
   if (document.fullscreenElement) document.exitFullscreen().catch(function () {});
   document.querySelectorAll('.pseudo-fullscreen').forEach(function (el) { el.classList.remove('pseudo-fullscreen'); });
+  if (screen.orientation && screen.orientation.unlock) { try { screen.orientation.unlock(); } catch (e) {} }
   pauseIfRunning();
   current = null;
+  hideRotateHint();
   document.body.classList.remove('phone-in-game');
   $('phoneGamebar').hidden = true;
   $('phonePauseMenu').hidden = true;
   if (mq.matches) { renderAccess(); $('phoneAccess').hidden = false; }
+}
+function exitToGamesLobby() {
+  exitGame();
+  const access = $('phoneAccess');
+  if (access) access.scrollIntoView({ block: 'start' });
+}
+function exitToLobby() {
+  exitGame();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
 }
 function applyMode() {
   if (mq.matches) {
@@ -115,8 +126,26 @@ function applyMode() {
   }
 }
 $('phoneQuitBtn').addEventListener('click', exitToLobby);
-const rotateHintEl = $('rotateHint');
-if (rotateHintEl) rotateHintEl.addEventListener('click', function () { rotateHintEl.hidden = true; });
+const gamesLobbyBtn = $('phoneGamesLobbyBtn');
+if (gamesLobbyBtn) gamesLobbyBtn.addEventListener('click', exitToGamesLobby);
+const keepPortraitBtn = $('keepPortraitBtn');
+if (keepPortraitBtn) keepPortraitBtn.addEventListener('click', function () {
+  if (screen.orientation && screen.orientation.unlock) { try { screen.orientation.unlock(); } catch (e) {} }
+  hideRotateHint();
+});
+const rotateChoiceBtn = $('rotateChoiceBtn');
+if (rotateChoiceBtn) rotateChoiceBtn.addEventListener('click', async function () {
+  // Player chose landscape: lock if the browser allows it; if not, the
+  // prompt stays until they physically rotate or choose KEEP PORTRAIT.
+  try {
+    if (!document.fullscreenElement && !document.querySelector('.pseudo-fullscreen')) {
+      await toggleGameFullscreen(document.querySelector('.game-card'), $('phoneFullscreenBtn'), true, true);
+    } else if (screen.orientation && screen.orientation.lock) {
+      await screen.orientation.lock('landscape');
+    }
+  } catch (e) { /* unsupported: wait for physical rotation */ }
+  if (window.innerWidth > window.innerHeight) hideRotateHint();
+});
 $('phoneRestartBtn').addEventListener('click', function () {
   $('phonePauseMenu').hidden = true;
   const btn = current && $(START_BTN[current]);
@@ -142,7 +171,7 @@ applyMode();
 // FULL button puts the whole game card into the Fullscreen API so the game
 // takes the entire phone screen; landscape lock where supported, graceful
 // fallback (portrait fullscreen still fills the viewport) everywhere else.
-async function toggleGameFullscreen(container, btn, forceEnter) {
+async function toggleGameFullscreen(container, btn, forceEnter, lockLandscape) {
   if (forceEnter && (document.fullscreenElement || (container && container.classList.contains('pseudo-fullscreen')))) return;
   if (document.fullscreenElement) { await document.exitFullscreen().catch(function () {}); return; }
   if (container && container.classList.contains('pseudo-fullscreen')) {
@@ -153,7 +182,7 @@ async function toggleGameFullscreen(container, btn, forceEnter) {
     try { await container.requestFullscreen(); entered = !!document.fullscreenElement; }
     catch (e) { entered = false; }
   }
-  if (entered) {
+  if (entered && lockLandscape !== false) {
     if (screen.orientation && screen.orientation.lock) {
       try { await screen.orientation.lock('landscape'); } catch (e) { /* unsupported: stay portrait */ }
     }

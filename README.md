@@ -1,5 +1,14 @@
 # MAD://LOBBY — React JSX project
 
+**v7 (2026-12-06):** phone game view shows ONLY the game — music dock,
+storm background, topbar, footer, toasts and all other lobby cards are
+hidden while playing (portrait or landscape); opaque full-viewport arena.
+
+**v6 (2026-12-06):** stop panel adds BACK TO GAMES LOBBY (returns to
+game access doors; BACK TO LOBBY goes to main lobby top). Rotate prompt
+is longer/looping with ROTATE / KEEP PORTRAIT choice; game stays
+full-screen portrait or landscape either way.
+
 **v5 (2026-12-06):** native phone-game feel — the arena itself is the full
 screen (100vw x 100dvh, no top/bottom web bars or cards), HUD floats as
 overlay (score top-left, small combo/speed, stop icon top-right opening

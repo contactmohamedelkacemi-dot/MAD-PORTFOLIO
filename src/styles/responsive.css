@@ -227,6 +227,32 @@ html{overscroll-behavior-y:none}
 .rotate-hint small{font-family:"JetBrains Mono",monospace;font-size:12px;color:var(--muted)}
 .rh-phone{width:52px;height:92px;border:3px solid var(--yellow);border-radius:10px;display:flex;align-items:flex-end;justify-content:center;padding-bottom:7px;box-sizing:border-box}
 .rh-phone span{width:18px;height:4px;border-radius:2px;background:var(--yellow);display:block}
-.rotate-hint.rh-play .rh-phone{animation:rh-rotate 1.15s ease-in-out 2}
+.rotate-hint.rh-play .rh-phone{animation:rh-rotate 2.4s ease-in-out infinite}
+.rh-actions{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;padding:0 16px}
+.rh-actions button{min-height:54px;padding:14px 22px;border-radius:10px;border:1px solid var(--line);background:var(--panel2);color:var(--ink);font-family:"JetBrains Mono",monospace;font-weight:700;font-size:13px;letter-spacing:.04em}
+.rh-actions button:first-child{background:var(--yellow);border-color:var(--yellow);color:#111}
 @keyframes rh-rotate{0%,18%{transform:rotate(0deg)}55%,82%{transform:rotate(90deg)}100%{transform:rotate(0deg)}}
 @media(orientation:landscape){.rotate-hint{display:none!important}}
+
+/* v6: rotate prompt is a choice, keep buttons tappable over game */
+.rotate-hint{z-index:1000;padding:24px 16px;box-sizing:border-box}
+
+/* v7: in phone game view ONLY the game exists — no background layers leak,
+   portrait or landscape. Music dock, storm bg, topbar, footer, toasts and
+   every other lobby card are removed; arena is opaque above everything
+   except HUD/stop panel/rotate prompt/game-over (inside the game card). */
+body.phone-in-game{background:#08080a}
+body.phone-in-game #musicDock,
+body.phone-in-game #stormWrap,
+body.phone-in-game #fx,
+body.phone-in-game #flash,
+body.phone-in-game #topbar,
+body.phone-in-game #darksideView,
+body.phone-in-game #pageFooter,
+body.phone-in-game #toasts,
+body.phone-in-game #gate,
+body.phone-in-game .modal,
+body.phone-in-game #shadowOverlay{display:none!important}
+body.phone-in-game .lobby{position:relative;z-index:500}
+body.phone-in-game .lobby>*:not(.game-card){display:none!important}
+body.phone-in-game .game-card{background:#08080a!important;opacity:1!important}
