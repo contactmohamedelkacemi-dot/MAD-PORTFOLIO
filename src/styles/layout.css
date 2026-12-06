@@ -56,11 +56,11 @@
 /* Character */
 .char-card{text-align:center;padding-top:20px}
 .avatar-wrap{position:relative;width:182px;height:182px;margin:10px auto 0}
-.avatar-btn{background:none;border:4px solid var(--yellow);padding:0;border-radius:50%;position:relative;line-height:0;width:100%;height:100%;overflow:hidden;display:block;min-height:0;box-shadow:0 10px 24px rgba(0,0,0,.55)}
+.avatar-btn{background:none;border:none;padding:0;border-radius:0;position:relative;line-height:0;width:100%;height:100%;overflow:visible;display:block;min-height:0;box-shadow:none;cursor:pointer}
 .avatar-btn img{width:100%;height:100%;object-fit:cover;display:block;image-rendering:pixelated}
 .avatar-btn:active{transform:scale(.99)}
 .tap-hint{font-family:"JetBrains Mono",monospace;font-size:11px;color:var(--muted2);margin-top:10px}
-body.shadow-mode .avatar-btn{border-color:#fff;box-shadow:0 12px 30px rgba(0,0,0,.55)}
+body.shadow-mode .avatar-btn{box-shadow:none}
 body.shadow-mode .avatar-btn img{filter:brightness(.82) contrast(1.25) saturate(.8)}
 body.shadow-mode .char-class{color:#fff}
 body.shadow-mode #stormVideo{filter:brightness(.95) saturate(1.05) contrast(1.15)}

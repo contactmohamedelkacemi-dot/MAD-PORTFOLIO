@@ -16,6 +16,7 @@ export default function Arcade() {
       <div className="phone-gamebar" id="phoneGamebar" hidden>
         <button type="button" id="phoneBackBtn">&lt; LOBBY</button>
         <div className="pgb-mid"><strong id="phoneGameName">GAME</strong><span id="phoneGameStats">LVL 1</span></div>
+        <button type="button" id="phoneFullscreenBtn" aria-label="Fullscreen">⛶ FULL</button>
         <button type="button" id="phonePauseBtn" aria-haspopup="true">II MENU</button>
         <div className="phone-pausemenu" id="phonePauseMenu" hidden>
           <button type="button" id="phoneResumeBtn">RESUME</button>

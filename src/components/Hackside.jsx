@@ -31,8 +31,9 @@ export default function Hackside() {
       </div>
     </section>
 
-    <section className="ds-card" aria-label="Dark games">
+    <section className="ds-card dark-games-card" aria-label="Dark games">
       <h2>Dark games <em>LEARN THE ATTACK · BUILD THE DEFENCE</em></h2>
+      <button type="button" className="ds-fullscreen" id="darkFullscreenBtn">⛶ FULLSCREEN</button>
       <div className="dark-tabs" role="tablist" aria-label="Choose a dark game">
         <button type="button" className="active" data-dark-tab="pwd" role="tab">PASSWORD<br />CRACKER</button>
         <button type="button" data-dark-tab="phish" role="tab">PHISHING<br />OR REAL?</button>

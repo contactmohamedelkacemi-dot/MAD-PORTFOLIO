@@ -114,3 +114,20 @@ devicePixelRatio (capped 1.5); running games pause when the tab is hidden.
 - Phone games: access doors with best score/wave/losses first (`src/lib/phoneGames.js`), then full-phone-width game (no frame) with level/stats bar, pause menu, back-to-lobby. Desktop unchanged.
 - Hackside map: real continent dot grid precomputed with **dotted-map** (MIT, https://github.com/NTag/dotted-map; devDependency only, data in `src/data/worldDots.js`), replacing ellipse blobs. Still simulated/educational.
 - Level starts at 1, "HIGHER YOUR LEVEL" start message, XP ~3x faster (arcade score/6 + wave*18; dark games score/4 + wave*15).
+
+## v3 (2026-12-06, Mad feedback)
+
+- Avatar is now true drawn pixel art (64x64 sprite, hard square pixels,
+  `image-rendering: pixelated`), not a pixelated photo. No circle/round
+  frame: square, no border, shown as-is. 5-tap angry alert + achievement
+  "ana mad wela mad" kept, no aura.
+- Gaming zone fullscreen: on phone, the in-game bar has a FULL button
+  (Fullscreen API on the game card, landscape orientation lock where
+  supported with graceful portrait fallback, EXIT returns cleanly;
+  HUD/pause/back stay accessible). Dark games card has the same
+  FULLSCREEN button on phone.
+- Gaming-zone test pass (390px + landscape, 12 checks): fixed game card
+  rendering 428px wide on a 390px phone (now exactly 390), truncated
+  gamebar stats, and rotating to landscape ejecting the player from the
+  game. Fullscreen falls back to a fixed full-screen overlay where the
+  Fullscreen API is unavailable (e.g. iPhone Safari).
