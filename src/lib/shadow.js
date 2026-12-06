@@ -48,9 +48,10 @@ export function startShadow(){
   $("charClass").textContent="CLASS: SHADOW CODER";
   $("tapHint").textContent="SHADOW PROTOCOL ACTIVE — enjoy the dark. It will not last.";
   shadowWarnIdx=Math.floor(Math.random()*SHADOW_WARNINGS.length);
-  $("shadowWarningText").textContent=SHADOW_WARNINGS[shadowWarnIdx].replace(/^WARNING: /,"");
+  $("shadowWarningText").textContent="Mad is angry. He did not like that. Five taps was five too many.";
   showShadowOverlay();
   unlock("secret","Shadow Protocol","Triggered the hidden SHADOW PROTOCOL from the portrait.");
+  unlock("mad_mad","ana mad wela mad","Mad got angry — he did not like the five taps.");
   addLog("SYSTEM","Five taps registered on the portrait. Something underneath just woke up.");
   addLog("SYSTEM",SHADOW_WARNINGS[shadowWarnIdx]);
   setTimeout(function(){ if(shadowActive) addLog("ARC","SHADOW PROTOCOL engaged: lights down, storm up, coder unchanged — only darker."); },900);

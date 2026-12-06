@@ -5,6 +5,7 @@ export const BASE_ACHIEVEMENTS = [
   {key:"weather", name:"Weather Control", desc:"Changed the background weather twice."},
   {key:"social", name:"Social Explorer", desc:"Opened a social slot from the inventory."},
   {key:"secret", name:"Shadow Protocol", desc:"Triggered the hidden SHADOW PROTOCOL from the portrait."},
+  {key:"mad_mad", name:"ana mad wela mad", desc:"Tapped the portrait five times. Mad got angry — he did not like it."},
   {key:"game", name:"First Run", desc:"Started a run in any arcade game."},
   {key:"score300", name:"Storm Survivor", desc:"Scored 300 or more in Storm Protocol."}
 ];

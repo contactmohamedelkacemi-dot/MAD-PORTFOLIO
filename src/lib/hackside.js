@@ -29,7 +29,7 @@ export function darkAward(id,score,wave,won){
   if(wave>g.bestWave) g.bestWave=wave;
   if(won) g.wins=(g.wins||0)+1;
   persist(); darkRenderBests();
-  var gain=Math.round(score/12)+wave*5;
+  var gain=Math.round(score/4)+wave*15; /* faster XP, same direction as arcade */
   if(gain>0){ gainXp(gain,"DARKSIDE — "+DARK_NAMES[id]+" banked +"+fmt(gain)+" XP."); addLog("GAME","DARKSIDE · "+DARK_NAMES[id]+" banked +"+fmt(gain)+" XP (score "+fmt(score)+")."); }
 }
 export function darkRenderBests(){

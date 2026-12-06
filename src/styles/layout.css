@@ -56,28 +56,10 @@
 /* Character */
 .char-card{text-align:center;padding-top:20px}
 .avatar-wrap{position:relative;width:182px;height:182px;margin:10px auto 0}
-.avatar-wrap::before{content:"";position:absolute;inset:-34px;border-radius:50%;background:radial-gradient(circle,rgba(255,214,10,.20) 0%,rgba(255,190,40,.10) 38%,rgba(120,90,0,.05) 58%,transparent 72%);filter:blur(6px);animation:auraPulse 4.2s ease-in-out infinite;pointer-events:none;z-index:0}
-.avatar-wrap::after{content:"";position:absolute;inset:-13px;border-radius:50%;background:conic-gradient(from 0deg,transparent 0deg,rgba(255,214,10,.0) 40deg,rgba(255,230,120,.55) 78deg,transparent 120deg,transparent 180deg,rgba(255,255,255,.28) 225deg,transparent 265deg,transparent 360deg);-webkit-mask:radial-gradient(farthest-side,transparent calc(100% - 7px),#000 calc(100% - 6px));mask:radial-gradient(farthest-side,transparent calc(100% - 7px),#000 calc(100% - 6px));animation:auraSpin 14s linear infinite;pointer-events:none;z-index:1;opacity:.9}
-@keyframes auraPulse{0%,100%{transform:scale(1);opacity:.85}50%{transform:scale(1.07);opacity:1}}
-@keyframes auraSpin{to{transform:rotate(360deg)}}
-body.shadow-mode .avatar-wrap::before{background:radial-gradient(circle,rgba(255,30,15,.28) 0%,rgba(160,10,5,.14) 42%,rgba(80,0,0,.06) 60%,transparent 74%)}
-body.shadow-mode .avatar-wrap::after{animation-duration:5s;opacity:1}
-.avatar-btn{background:none;border:4px solid var(--yellow);padding:0;border-radius:50%;position:relative;line-height:0;width:100%;height:100%;overflow:hidden;display:block;min-height:0;box-shadow:0 14px 34px rgba(0,0,0,.65),0 0 26px rgba(255,214,10,.14),inset 0 0 0 2px rgba(0,0,0,.55)}
-.avatar-btn img{width:100%;height:100%;object-fit:cover;object-position:center 22%;display:block}
+.avatar-btn{background:none;border:4px solid var(--yellow);padding:0;border-radius:50%;position:relative;line-height:0;width:100%;height:100%;overflow:hidden;display:block;min-height:0;box-shadow:0 10px 24px rgba(0,0,0,.55)}
+.avatar-btn img{width:100%;height:100%;object-fit:cover;display:block;image-rendering:pixelated}
 .avatar-btn:active{transform:scale(.99)}
 .tap-hint{font-family:"JetBrains Mono",monospace;font-size:11px;color:var(--muted2);margin-top:10px}
-/* (The old lightning.gif ring was removed — Mad found the spinning gif
-   bolt/arc looked wrong. It is replaced by the canvas electric frame
-   below: sharp arcs on the frame itself, nothing over the face.) */
-.avatar-btn{position:relative;z-index:2}
-/* Electric frame — a canvas sits 18px proud of the portrait on every side
-   and draws sharp, thin lightning arcs that jump between the frame's corners
-   and edges, tiny sparks travelling the border, and one bright energy charge
-   looping the yellow frame. Everything lives OUTSIDE the photo (the canvas
-   centre is left completely clear), lines are crisp 1–3px strokes with no
-   blur halo, and the loop pauses off-screen / when the tab is hidden.
-   SHADOW PROTOCOL speeds the charge up and spawns arcs far more often. */
-#avatarFx{position:absolute;top:-52px;left:-52px;width:calc(100% + 104px);height:calc(100% + 104px);pointer-events:none;z-index:0}
 body.shadow-mode .avatar-btn{border-color:#fff;box-shadow:0 12px 30px rgba(0,0,0,.55)}
 body.shadow-mode .avatar-btn img{filter:brightness(.82) contrast(1.25) saturate(.8)}
 body.shadow-mode .char-class{color:#fff}

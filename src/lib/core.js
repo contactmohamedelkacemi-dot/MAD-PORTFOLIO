@@ -53,7 +53,7 @@ export let DARK_NAMES={pwd:"Password Cracker",phish:"Phishing or Real",fw:"Firew
 export function defaultSave(){
   var g={}; GAME_IDS.forEach(function(id){ g[id]={best:0,bestWave:0,losses:0}; });
   var d={}; DARK_IDS.forEach(function(id){ d[id]={best:0,bestWave:0,wins:0}; });
-  return { xp:6840, ach:{}, status:"FOCUS", games:g, dark:d };
+  return { xp:0, ach:{}, status:"FOCUS", games:g, dark:d };
 }
 export function loadSave(){
   var s=defaultSave();
@@ -91,9 +91,9 @@ export let save=loadSave();
 export function persist(){ try{ store.set(SAVE_KEY, JSON.stringify(save)); }catch(e){} }
 
 /* ---------- Level / XP ---------- */
-export function levelSpan(level){ return 10000+(level-21)*1000; }
+export function levelSpan(level){ return 1000+(level-1)*250; }
 export function levelInfo(totalXp){
-  var lvl=21, rem=Math.max(0,Math.floor(totalXp));
+  var lvl=1, rem=Math.max(0,Math.floor(totalXp));
   while(rem>=levelSpan(lvl)){ rem-=levelSpan(lvl); lvl++; }
   return { level:lvl, into:rem, span:levelSpan(lvl) };
 }
@@ -177,10 +177,9 @@ export function reportScore(gameId,score){
 }
 export function awardRun(gameId,score,wave){
   reportScore(gameId,score); reportWave(gameId,wave);
-  /* XP pacing rebalanced: gains are roughly 3.5x smaller than the original
-     score/5 + wave*20 rate, so levelling up takes noticeably longer.
-     Saved XP and level are untouched — the slower rate applies going forward. */
-  var gain=Math.round(score/18)+Math.floor(wave)*6;
+  /* XP pacing: faster than the previous slow rate (score/18 + wave*6),
+     roughly 3x, and levels now start at 1 with a 1,000 XP first span. */
+  var gain=Math.round(score/6)+Math.floor(wave)*18;
   if(gain>0){ gainXp(gain,"Run finished in "+GAME_NAMES[gameId]+" — +"+fmt(gain)+" XP banked."); addLog("GAME",GAME_NAMES[gameId]+" run banked +"+fmt(gain)+" XP (score "+fmt(score)+", wave "+wave+")."); }
 }
 
@@ -195,7 +194,7 @@ $("resetConfirm").addEventListener("click",function(){
   renderProgress(); renderAchievements(); renderGameTabs(); setStatus(save.status,false);
   if(window.__resetGameBests) window.__resetGameBests();
   if(window.__resetDarkBests) window.__resetDarkBests();
-  toast("PROGRESS RESET","Back to LVL 21 with a clean slate. The storm does not judge.","warn");
+  toast("PROGRESS RESET","Back to LVL 1 with a clean slate. Higher your level.","warn");
   addLog("SYSTEM","Progress reset in this browser. Level, XP, achievements and game records cleared.");
 });
 export function unlock(key,title,sub){

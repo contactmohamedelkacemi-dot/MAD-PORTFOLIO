@@ -106,3 +106,11 @@ devicePixelRatio (capped 1.5); running games pause when the tab is hidden.
 - Progress is per-browser (localStorage/cookie), no accounts.
 - Hackside traffic is simulated/educational, never live data.
 - Fonts load from Google Fonts; offline they fall back to system fonts.
+
+## v2 redesign (2026-12-06, from Mad's draft + anti-AI-look research)
+
+- Pixel-art avatar (`public/assets/avatar-pixel.png`), aura/electric frame removed; 5 portrait taps show the angry alert ("Mad is angry. He did not like that.") and unlock achievement **ana mad wela mad** (Shadow Protocol still engages).
+- Same base palette, lower intensity (muted yellow/green/red/cyan/orange in `src/styles/base.css`), less glow.
+- Phone games: access doors with best score/wave/losses first (`src/lib/phoneGames.js`), then full-phone-width game (no frame) with level/stats bar, pause menu, back-to-lobby. Desktop unchanged.
+- Hackside map: real continent dot grid precomputed with **dotted-map** (MIT, https://github.com/NTag/dotted-map; devDependency only, data in `src/data/worldDots.js`), replacing ellipse blobs. Still simulated/educational.
+- Level starts at 1, "HIGHER YOUR LEVEL" start message, XP ~3x faster (arcade score/6 + wave*18; dark games score/4 + wave*15).

@@ -1,19 +1,22 @@
 import { $, fmt, reduced } from './dom.js';
 // Simulated world attack traffic map/feed (educational demo, not live data).
 
-import { CITIES, BLOBS, ATK_TYPES } from '../data/hacksideStats.js';
+import { CITIES, ATK_TYPES } from '../data/hacksideStats.js';
+import { WORLD_DOTS, WORLD_DOTS_MAX } from '../data/worldDots.js';
 import { darkOpen } from './hackside.js';
 import { fitCanvas } from './canvas.js';
 /* ---------- Simulated world attack traffic ---------- */
 export let wm={running:false,raf:0,feedTimer:null,arcs:[],dots:[],total:0,perMin:214,country:{},types:{},visible:true,lastSpawn:0};
 export function lonX(lon){ return (lon+180)/360*800; }
 export function latY(lat){ return (90-lat)/180*400; }
+/* Land shape: real continent dot grid precomputed with dotted-map
+   (MIT licence, github.com/NTag/dotted-map) — replaces the old
+   hand-drawn ellipse blobs that made continents look wrong. */
 (function buildDots(){
-  for(var gx=4;gx<800;gx+=9) for(var gy=4;gy<400;gy+=9){
-    var lon=gx/800*360-180, lat=90-gy/400*180, inside=false;
-    for(var i=0;i<BLOBS.length;i++){ var b=BLOBS[i]; var dx=(lon-b[0])/b[2], dy=(lat-b[1])/b[3]; if(dx*dx+dy*dy<=1){ inside=true; break; } }
-    if(inside) wm.dots.push({x:gx,y:gy});
-  }
+  var sx=800/WORLD_DOTS_MAX[0], sy=400/WORLD_DOTS_MAX[1];
+  WORLD_DOTS.forEach(function(row){
+    row[1].forEach(function(x2){ wm.dots.push({x:x2*sx, y:row[0]*sy}); });
+  });
 })();
 export let wctx=fitCanvas($("worldCanvas"),800,400);
 export function drawWorld(now){
@@ -23,8 +26,8 @@ export function drawWorld(now){
   for(var gx=0;gx<=800;gx+=66.7){ wctx.moveTo(gx,0); wctx.lineTo(gx,400); }
   for(var gy=0;gy<=400;gy+=66.7){ wctx.moveTo(0,gy); wctx.lineTo(800,gy); }
   wctx.stroke();
-  wctx.fillStyle="rgba(255,90,70,.20)";
-  wm.dots.forEach(function(d){ wctx.fillRect(d.x,d.y,2,2); });
+  wctx.fillStyle="rgba(214,120,100,.42)";
+  wm.dots.forEach(function(d){ wctx.beginPath(); wctx.arc(d.x,d.y,1.7,0,7); wctx.fill(); });
   wm.arcs=wm.arcs.filter(function(a){ return a.t<=1; });
   wm.arcs.forEach(function(a){
     var A=CITIES[a.a], Bc=CITIES[a.b];

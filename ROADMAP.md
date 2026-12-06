@@ -18,3 +18,6 @@
 - Convert engine modules to idiomatic React state/hooks game by game.
 - New games, quests, achievements, or Hackside scenarios.
 - PWA/offline install support.
+
+## v2 (2026-12-06)
+- Redesign draft implemented: pixel avatar/no aura/angry 5-tap achievement, muted palette, phone access-door + full-width games with pause menu, dotted-map (MIT) hackside continents, level from 1 with faster XP. Build + 390px click-through verified; awaiting Mad's push/deploy.

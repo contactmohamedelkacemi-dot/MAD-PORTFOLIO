@@ -20,7 +20,8 @@ $("pressStart").addEventListener("click",function(){
   addLog("MAD","Opening the project and picking up exactly where I left off.");
   var info=levelInfo(save.xp);
   addLog("SYSTEM","Saved progress loaded from this browser: LVL "+info.level+", "+fmt(save.xp)+" total XP.");
-  if(hadSave&&(save.xp>6840||Object.keys(save.ach).length>0)){
+  toast("HIGHER YOUR LEVEL","Level starts at 1. Play, bank XP, climb — faster than before.","ok");
+  if(hadSave&&(save.xp>0||Object.keys(save.ach).length>0)){
     addLog("SYSTEM","Welcome back. Your seat, your level and your unfinished business are exactly where you left them.");
     toast("WELCOME BACK","Saved progress restored — LVL "+info.level+", "+fmt(save.xp)+" total XP. Pick up where you left off.","ok");
   }

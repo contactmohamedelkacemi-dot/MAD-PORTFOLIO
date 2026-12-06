@@ -73,3 +73,7 @@ own component file; behaviour lives in matching `src/lib/` modules.
 `phishingData.js`, `firewallData.js`, `passwordData.js`.
 Styles: `base.css`, `layout.css`, `games.css`, `components.css`,
 `hackside.css`, `responsive.css` (phone layout + phone games).
+
+| `src/lib/phoneGames.js` | Phone access doors + full-width in-game bar/pause menu (<=640px) |
+| `src/data/worldDots.js` | Precomputed dotted-map (MIT) continent dot grid for Hackside |
+| `public/assets/avatar-pixel.png` | Pixel-art portrait (no aura) |

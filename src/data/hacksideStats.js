@@ -10,5 +10,4 @@ export const CITIES=[
   {n:"New York",c:"United States",lat:40.7,lon:-74.0},{n:"Los Angeles",c:"United States",lat:34.1,lon:-118.2},
   {n:"Toronto",c:"Canada",lat:43.7,lon:-79.4},{n:"São Paulo",c:"Brazil",lat:-23.5,lon:-46.6}
 ];
-export const BLOBS=[[-100,45,30,17],[-85,36,15,9],[-118,37,11,8],[-95,29,10,6],[-80,26,6,4],[-62,-14,13,11],[-70,-31,7,9],[-57,-4,9,7],[15,50,12,7],[4,44,7,5],[26,56,9,6],[20,4,17,15],[22,-19,12,10],[9,22,14,8],[46,7,6,5],[82,50,28,13],[106,34,16,10],[78,21,10,8],[114,9,8,6],[140,37,9,6],[58,33,11,7],[134,-25,11,7],[148,-33,6,5]];
 export const ATK_TYPES=["PHISHING","BRUTE FORCE","MALWARE","DDoS","PORT SCAN","CREDENTIAL STUFFING","RANSOMWARE"];

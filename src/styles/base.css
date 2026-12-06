@@ -1,8 +1,8 @@
 
 :root{
   --bg:#0a0a0b; --panel:#131315; --panel2:#1a1a1d; --panel3:#222226;
-  --yellow:#ffd60a; --yellow-dim:#e6bf00; --ink:#f4f4ef; --muted:#a8a8a0; --muted2:#76766f;
-  --line:#2b2b30; --green:#3ddc84; --red:#ff5a5a; --cyan:#67e8f9; --orange:#ffb020;
+  --yellow:#c9a62e; --yellow-dim:#a8891f; --ink:#f4f4ef; --muted:#a8a8a0; --muted2:#76766f;
+  --line:#2b2b30; --green:#3d9c6e; --red:#c65a5a; --cyan:#6fa8b5; --orange:#c48f35;
   --radius:14px;
 }
 *{box-sizing:border-box}

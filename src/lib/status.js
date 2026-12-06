@@ -5,7 +5,7 @@ import { STAT_PROFILES, moods } from '../data/profile.js';
 import { addLog } from './sessionLog.js';
 export function applyStats(){
   var info=levelInfo(save.xp);
-  var bonus=Math.min(10, Math.max(0, info.level-21));
+  var bonus=Math.min(10, Math.max(0, info.level-1));
   var prof=STAT_PROFILES[save.status]||STAT_PROFILES.FOCUS;
   document.querySelectorAll("[data-stat]").forEach(function(f){
     var name=f.getAttribute("data-stat");
